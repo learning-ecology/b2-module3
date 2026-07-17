@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive English lesson — Module 3: Food, Dining & Shopping (CEFR B1). Vocabulary, flashcards, grammar, speaking, writing and review with audio pronunciation.">
+<title>Module 3 · Food, Dining &amp; Shopping — Interactive English Lesson</title>
+<style>
+/* =========================================================================
+   DESIGN SYSTEM  —  "Clean & Modern"
+   Calm palette · generous whitespace · subtle accents · soft shadows
+   ========================================================================= */
+:root{
+  /* Surfaces & ink */
+  --bg:#eef2f7;
+  --bg-tint:#e7edf5;
+  --surface:#ffffff;
+  --surface-2:#f7f9fc;
+  --ink:#1f2a37;
+  --ink-soft:#41506440;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+
+  /* Brand accents (subtle) */
+  --primary:#2f6fed;
+  --primary-dark:#1d4ed8;
+  --primary-soft:#e8f0fe;
+  --accent:#0d9488;          /* teal */
+  --accent-soft:#d7f2ee;
+  --purple:#6d5ae6;
+  --purple-soft:#ece9fb;
+  --amber:#d97706;
+  --amber-soft:#fdf0db;
+
+  /* Feedback */
+  --success:#16a34a;
+  --success-soft:#dcfce7;
+  --error:#dc2626;
+  --error-soft:#fde2e2;
+
+  /* Shape & depth */
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.05);
+  --shadow:0 4px 12px rgba(16,24,40,.06), 0 2px 6px rgba(16,24,40,.04);
+  --shadow-md:0 10px 24px rgba(16,24,40,.08), 0 4px 10px rgba(16,24,40,.05);
+  --shadow-lg:0 24px 48px rgba(16,24,40,.12);
+
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --maxw:1080px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .4em;font-weight:700;letter-spacing:-.01em;}
+p{margin:0 0 1em;}
+a{color:var(--primary-dark);}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px;}
+
+/* ---------- Top navigation & progress ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.topbar__inner{
+  max-width:var(--maxw);margin:0 auto;padding:.55rem 1rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:.98rem;white-space:nowrap;}
+.brand .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;font-size:1rem;box-shadow:var(--shadow-sm);}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.02em;}
+.score-badge{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .8rem;font-weight:700;font-size:.85rem;box-shadow:var(--shadow-sm);
+}
+.score-badge .star{color:var(--amber);}
+.navlinks{
+  max-width:var(--maxw);margin:0 auto;padding:0 .6rem .55rem;
+  display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin;
+}
+.navlinks a{
+  flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:.82rem;
+  padding:.4rem .75rem;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:.2s;
+}
+.navlinks a:hover{color:var(--primary-dark);background:var(--primary-soft);}
+.navlinks a.active{color:var(--primary-dark);background:var(--primary-soft);border-color:#cfe0fd;}
+.scroll-progress{height:3px;background:transparent;}
+.scroll-progress__bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear;}
+
+/* ---------- Layout ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:1.5rem 1rem 5rem;}
+.section{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:1.7rem clamp(1rem,3vw,2.2rem);margin:1.4rem 0;box-shadow:var(--shadow);
+  opacity:1;animation:sectionIn .5s ease;            /* visible by default; fade-in is a non-hiding enhancement */
+}
+.section.in{opacity:1;transform:none;}
+@keyframes sectionIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.section__eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--primary-dark);
+  background:var(--primary-soft);padding:.32rem .7rem;border-radius:999px;margin-bottom:.7rem;}
+.section h2{font-size:clamp(1.35rem,3.2vw,1.85rem);}
+.section > .lead{color:var(--muted);font-size:1.02rem;max-width:62ch;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;border:none;
+  background:radial-gradient(120% 140% at 0% 0%,#3b82f6 0%,#2f6fed 38%,#5b54e6 100%);
+  box-shadow:var(--shadow-md);
+}
+.hero::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 90% at 100% 0%,rgba(255,255,255,.18),transparent 60%);pointer-events:none;}
+.hero .section__eyebrow{background:rgba(255,255,255,.18);color:#fff;}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:.3rem;position:relative;}
+.hero .subtitle{font-size:clamp(1rem,2.6vw,1.2rem);font-weight:600;opacity:.95;margin-bottom:1.1rem;position:relative;}
+.hero .pills{display:flex;flex-wrap:wrap;gap:.5rem;position:relative;}
+.hero .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  padding:.4rem .8rem;border-radius:999px;font-weight:600;font-size:.85rem;display:flex;gap:.4rem;align-items:center;}
+
+/* ---------- Generic cards / grids ---------- */
+.grid{display:grid;gap:1rem;}
+.cards-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.cards-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.tile{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;}
+.tile h3{font-size:1.02rem;margin-bottom:.3rem;}
+.tile .ico{font-size:1.5rem;}
+
+.objective{display:flex;gap:.8rem;align-items:flex-start;background:var(--surface-2);
+  border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:var(--radius-sm);padding:.9rem 1rem;}
+.objective .n{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:.9rem;}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem;}
+.meta-chip{display:flex;align-items:center;gap:.5rem;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:.45rem .9rem;font-weight:600;font-size:.86rem;color:var(--ink);}
+.meta-chip b{color:var(--primary-dark);}
+
+/* ---------- Speak (TTS) button ---------- */
+.speak{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--primary-dark);
+  width:38px;height:38px;min-width:38px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;
+  display:inline-grid;place-items:center;transition:.18s;box-shadow:var(--shadow-sm);
+}
+.speak:hover{background:var(--primary-soft);transform:translateY(-1px);}
+.speak.sm{width:30px;height:30px;min-width:30px;font-size:.85rem;}
+.speak.playing{animation:pulse .7s ease infinite;background:var(--primary-soft);}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,111,237,.4);}70%{box-shadow:0 0 0 8px rgba(47,111,237,0);}100%{box-shadow:0 0 0 0 rgba(47,111,237,0);}}
+.ipa{font-family:'Cambria','Times New Roman',serif;color:var(--accent);font-weight:600;font-style:normal;}
+.pos{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--purple);
+  background:var(--purple-soft);padding:.12rem .5rem;border-radius:6px;}
+
+/* ---------- Vocabulary cards ---------- */
+.vocab-group-title{display:flex;align-items:center;gap:.6rem;margin:1.4rem 0 .8rem;font-size:1.05rem;font-weight:800;color:var(--ink);}
+.vocab-group-title .gico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;background:var(--accent-soft);}
+.vocab-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;
+  box-shadow:var(--shadow-sm);transition:.2s;position:relative;display:flex;flex-direction:column;gap:.4rem;}
+.vcard:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#d7e3f6;}
+.vcard__top{display:flex;align-items:center;gap:.6rem;}
+.vcard__ico{font-size:1.6rem;line-height:1;}
+.vcard__word{font-size:1.18rem;font-weight:800;}
+.vcard__row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.vcard .phon{color:var(--muted);font-size:.85rem;font-style:italic;}
+.vcard .mean{font-size:.95rem;}
+.vcard .ex{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.2rem;}
+.vcard .ex b{color:var(--accent);font-weight:700;font-style:normal;}
+
+/* ---------- Flashcards ---------- */
+.flash-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.flashcard{width:100%;max-width:440px;height:265px;perspective:1400px;cursor:pointer;}
+.flashcard__inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+.flashcard.flipped .flashcard__inner{transform:rotateY(180deg);}
+.flashface{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius-lg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:1.6rem;box-shadow:var(--shadow-md);border:1px solid var(--line);}
+.flashface--front{background:linear-gradient(150deg,#ffffff,#eef3fc);}
+.flashface--back{background:linear-gradient(150deg,#0d9488,#0f766e);color:#fff;transform:rotateY(180deg);}
+.flashface .ico{font-size:2.6rem;margin-bottom:.4rem;}
+.flashface .word{font-size:2rem;font-weight:800;}
+.flashface--front .ipa{font-size:1.05rem;margin:.3rem 0 .7rem;}
+.flashface--back .mean{font-size:1.2rem;font-weight:700;margin-bottom:.6rem;}
+.flashface--back .ex{font-size:.98rem;opacity:.95;font-style:italic;}
+.flashface .hint{position:absolute;bottom:.7rem;font-size:.72rem;color:var(--muted);}
+.flashface--back .hint{color:rgba(255,255,255,.8);}
+.flash-controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;}
+.flash-counter{font-weight:700;color:var(--muted);min-width:64px;text-align:center;}
+
+/* ---------- Buttons ---------- */
+.btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  font-family:inherit;font-weight:700;font-size:.9rem;padding:.6rem 1.05rem;border-radius:10px;cursor:pointer;
+  transition:.18s;display:inline-flex;align-items:center;gap:.45rem;box-shadow:var(--shadow-sm);}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow);}
+.btn:active{transform:translateY(0);}
+.btn--primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn--primary:hover{background:var(--primary-dark);}
+.btn--accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn--ghost{background:transparent;}
+.btn--sm{padding:.4rem .75rem;font-size:.82rem;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;align-items:center;}
+
+/* ---------- Activity blocks ---------- */
+.activity{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem clamp(.9rem,2.5vw,1.4rem);margin:1.1rem 0;}
+.activity__head{display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem;flex-wrap:wrap;}
+.activity__num{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;
+  font-size:.85rem;background:var(--primary-soft);color:var(--primary-dark);}
+.activity__head h3{font-size:1.06rem;margin:0;}
+.activity__inst{color:var(--muted);font-size:.92rem;margin:.1rem 0 .9rem;}
+.activity__score{margin-left:auto;font-weight:700;font-size:.82rem;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;white-space:nowrap;}
+
+/* Questions */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.9rem 1rem;margin-bottom:.8rem;}
+.q__text{font-weight:600;margin-bottom:.6rem;display:flex;gap:.5rem;align-items:flex-start;}
+.q__text .qn{color:var(--primary-dark);font-weight:800;}
+.options{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+.opt{text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;
+  padding:.6rem .8rem;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--ink);transition:.15s;}
+.opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft);}
+.opt.correct{border-color:var(--success);background:var(--success-soft);color:#14532d;}
+.opt.wrong{border-color:var(--error);background:var(--error-soft);color:#7f1d1d;}
+.opt.chosen{box-shadow:0 0 0 2px var(--primary) inset;}
+.opt:disabled{cursor:default;}
+.fb{font-size:.86rem;font-weight:600;margin-top:.55rem;padding:.5rem .7rem;border-radius:8px;display:none;}
+.fb.show{display:block;}
+.fb.ok{background:var(--success-soft);color:#14532d;}
+.fb.no{background:var(--error-soft);color:#7f1d1d;}
+.fb.info{background:var(--primary-soft);color:var(--primary-dark);}
+
+/* Text inputs */
+.inp{font-family:inherit;font-size:.95rem;padding:.5rem .7rem;border:1px solid var(--line-strong);border-radius:8px;
+  background:var(--surface);color:var(--ink);min-width:120px;}
+.inp:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft);}
+.inp.ok{border-color:var(--success);background:var(--success-soft);}
+.inp.no{border-color:var(--error);background:var(--error-soft);}
+.gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.97rem;}
+textarea.inp{width:100%;min-height:90px;resize:vertical;line-height:1.5;}
+.wordbank{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem;}
+.wordbank .wb{background:var(--purple-soft);color:var(--purple);border:1px solid #d8d2f7;border-radius:999px;
+  padding:.25rem .7rem;font-weight:700;font-size:.82rem;}
+
+/* Matching */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.match__col{display:flex;flex-direction:column;gap:.5rem;}
+.match__col h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 .2rem;}
+.mitem{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:.55rem .7rem;cursor:pointer;
+  font-weight:600;font-size:.9rem;transition:.15s;text-align:left;display:flex;align-items:center;gap:.5rem;}
+.mitem:hover:not(.done){border-color:var(--primary);background:var(--primary-soft);}
+.mitem.sel{box-shadow:0 0 0 2px var(--primary) inset;border-color:var(--primary);}
+.mitem.done{background:var(--success-soft);border-color:var(--success);color:#14532d;cursor:default;opacity:.85;}
+.mitem.flash-no{border-color:var(--error);background:var(--error-soft);}
+
+/* Sorter / categorisation */
+.sorter-bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.8rem;background:var(--surface);border:1px dashed var(--line-strong);
+  border-radius:12px;min-height:54px;margin-bottom:.9rem;}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:.35rem .8rem;
+  font-weight:700;font-size:.85rem;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:.4rem;}
+.chip:hover{border-color:var(--primary);background:var(--primary-soft);}
+.chip.sel{box-shadow:0 0 0 2px var(--primary) inset;border-color:var(--primary);}
+.chip.ok{background:var(--success-soft);border-color:var(--success);color:#14532d;}
+.chip.no{background:var(--error-soft);border-color:var(--error);color:#7f1d1d;}
+.bins{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.bin{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.7rem;min-height:90px;transition:.15s;}
+.bin.armed{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+.bin h4{font-size:.85rem;margin:0 0 .5rem;display:flex;align-items:center;gap:.4rem;}
+.bin__drop{display:flex;flex-wrap:wrap;gap:.4rem;}
+
+/* Order / sentence builder */
+.order-answer{display:flex;flex-wrap:wrap;gap:.4rem;min-height:48px;background:var(--surface);border:1px dashed var(--line-strong);
+  border-radius:10px;padding:.6rem;margin-bottom:.6rem;align-items:center;}
+.order-answer:empty::before{content:"Tap words below to build the sentence…";color:var(--muted);font-size:.85rem;font-style:italic;}
+.order-bank{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem;}
+.token{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:.4rem .7rem;font-weight:700;
+  font-size:.9rem;cursor:pointer;transition:.12s;}
+.token:hover{border-color:var(--primary);background:var(--primary-soft);}
+.token.placed{background:var(--primary-soft);border-color:var(--primary);}
+
+/* Callouts (grammar) */
+.callout{border-radius:12px;padding:.9rem 1.05rem;margin:.7rem 0;border:1px solid var(--line);font-size:.94rem;}
+.callout h4{margin:0 0 .35rem;font-size:.92rem;display:flex;align-items:center;gap:.45rem;}
+.callout--form{background:var(--primary-soft);border-color:#cfe0fd;}
+.callout--use{background:var(--accent-soft);border-color:#bfe9e2;}
+.callout--tip{background:var(--amber-soft);border-color:#f3dcae;}
+.callout--mistake{background:var(--error-soft);border-color:#f6c9c9;}
+.ex-list{list-style:none;padding:0;margin:.3rem 0 0;display:flex;flex-direction:column;gap:.4rem;}
+.ex-list li{display:flex;align-items:flex-start;gap:.5rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:8px;padding:.45rem .6rem;font-size:.92rem;}
+.wrong-right{display:flex;flex-direction:column;gap:.3rem;}
+.wrong-right .x{color:var(--error);text-decoration:line-through;text-decoration-color:#f0a0a0;}
+.wrong-right .c{color:var(--success);font-weight:700;}
+.grammar-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.gtab{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:.45rem .85rem;
+  font-weight:700;font-size:.82rem;cursor:pointer;color:var(--muted);transition:.15s;}
+.gtab:hover{border-color:var(--primary);color:var(--primary-dark);}
+.gtab.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.gpanel{display:none;}
+.gpanel.active{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+table.form-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0;}
+table.form-table th,table.form-table td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;}
+table.form-table th{background:var(--surface-2);font-weight:700;}
+
+/* Speaking & writing helpers */
+.usefulbox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:.9rem 0;}
+.usefulbox h4{font-size:.92rem;margin:0 0 .6rem;display:flex;gap:.45rem;align-items:center;}
+.useful-grid{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+.useful-item{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .6rem;font-size:.9rem;}
+.useful-item b{font-weight:700;}
+.task-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:1.1rem;margin:.9rem 0;box-shadow:var(--shadow-sm);}
+.task-card h4{font-size:1rem;margin:0 0 .5rem;display:flex;align-items:center;gap:.5rem;}
+.role-cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.role{border:1px solid var(--line);border-radius:12px;padding:.9rem;}
+.role.a{background:var(--primary-soft);border-color:#cfe0fd;}
+.role.b{background:var(--accent-soft);border-color:#bfe9e2;}
+.checklist{list-style:none;padding:0;margin:.4rem 0;}
+.checklist li{display:flex;gap:.55rem;align-items:flex-start;padding:.3rem 0;font-size:.93rem;}
+.checklist input{margin-top:.25rem;width:18px;height:18px;accent-color:var(--primary);}
+.qprompt{display:flex;gap:.55rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.6rem .75rem;margin-bottom:.5rem;font-size:.95rem;}
+.qprompt .b{color:var(--primary-dark);font-weight:800;flex:0 0 auto;}
+.counter{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:.3rem;}
+.model{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:.7rem .9rem;
+  margin-top:.6rem;font-size:.93rem;display:none;}
+.model.show{display:block;animation:fade .3s ease;}
+.model h5{margin:0 0 .3rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);}
+
+/* Picture / scene */
+.scene{display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;font-size:2.4rem;
+  background:linear-gradient(135deg,#eef3fc,#e7f4f1);border:1px solid var(--line);border-radius:14px;padding:1.3rem;margin:.6rem 0;}
+
+/* Review summary */
+.result-banner{display:none;text-align:center;padding:1.3rem;border-radius:16px;margin-top:1rem;animation:fade .4s ease;}
+.result-banner.show{display:block;}
+.result-banner .pct{font-size:2.6rem;font-weight:900;line-height:1;}
+.result-banner .msg{font-weight:700;margin-top:.3rem;}
+.result-banner.good{background:var(--success-soft);color:#14532d;}
+.result-banner.mid{background:var(--amber-soft);color:#7c2d12;}
+.result-banner.low{background:var(--error-soft);color:#7f1d1d;}
+.final-summary{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:1rem;}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center;}
+.stat .big{font-size:1.7rem;font-weight:900;color:var(--primary-dark);}
+.stat .lbl{font-size:.8rem;color:var(--muted);font-weight:600;}
+
+.review-vocab{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.rv{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem;}
+.rv .w{font-weight:800;}
+.rv .toggle{margin-left:auto;font-size:.78rem;color:var(--primary-dark);cursor:pointer;font-weight:700;background:none;border:none;}
+.rv .mn{font-size:.82rem;color:var(--muted);width:100%;display:none;margin-top:.2rem;}
+.rv.open .mn{display:block;}
+
+footer.foot{max-width:var(--maxw);margin:0 auto;padding:1.5rem 1rem 3rem;color:var(--muted);font-size:.85rem;text-align:center;}
+
+/* Tips banner */
+.tip-inline{display:inline-flex;align-items:center;gap:.4rem;background:var(--amber-soft);color:#7c2d12;
+  border:1px solid #f3dcae;border-radius:8px;padding:.15rem .5rem;font-size:.8rem;font-weight:700;}
+
+@media(max-width:560px){
+  .match{grid-template-columns:1fr;}
+  .options{grid-template-columns:1fr;}
+  .hero h1{font-size:1.6rem;}
+  .flashcard{height:240px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .section{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOP NAV + PROGRESS ===================== -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true">🎓</span>
+      <span>English B1 · Module 3
+        <small>Food, Dining &amp; Shopping</small>
+      </span>
+    </div>
+    <div class="score-badge" title="Your lesson points">
+      <span class="star" aria-hidden="true">★</span>
+      <span id="globalPoints">0 / 0</span>
+      <span aria-hidden="true">pts</span>
+    </div>
+  </div>
+  <nav class="navlinks" aria-label="Lesson sections">
+    <a href="#intro" class="active">Intro</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#flash">Flashcards</a>
+    <a href="#vpractice">Vocab Practice</a>
+    <a href="#grammar">Grammar</a>
+    <a href="#gpractice">Grammar Practice</a>
+    <a href="#speaking">Speaking</a>
+    <a href="#writing">Writing</a>
+    <a href="#review">Review</a>
+  </nav>
+  <div class="scroll-progress"><div class="scroll-progress__bar" id="scrollBar"></div></div>
+</header>
+
+<main>
+
+  <!-- ===================== 1 · INTRODUCTION ===================== -->
+  <section class="section hero in" id="intro">
+    <span class="section__eyebrow">Module 3 · CEFR B1 (Intermediate)</span>
+    <h1>Food, Dining &amp; Shopping</h1>
+    <p class="subtitle">Talk about food and diets, order in a restaurant, explain a recipe, and shop for everyday items — politely and accurately.</p>
+    <div class="pills">
+      <span class="pill">🗣️ Speaking &amp; Listening</span>
+      <span class="pill">📖 Reading &amp; Writing</span>
+      <span class="pill">🔊 Audio pronunciation</span>
+      <span class="pill">⏱️ ≈ 90–120 minutes</span>
+    </div>
+  </section>
+
+  <section class="section" id="intro-detail">
+    <span class="section__eyebrow">🎯 What you will learn</span>
+    <h2>Learning objectives</h2>
+    <p class="lead">By the end of this lesson you will be able to do these three things with more confidence and accuracy.</p>
+    <div class="grid cards-3" style="margin-top:1.1rem">
+      <div class="objective"><span class="n">1</span><div>Talk about <b>food, diets and eating habits</b> using accurate quantity language.</div></div>
+      <div class="objective"><span class="n">2</span><div>Manage <b>transactions and interactions</b> in restaurants and shops — ordering, requesting and paying.</div></div>
+      <div class="objective"><span class="n">3</span><div>Explain <b>processes such as recipes</b> and <b>compare consumer choices</b>.</div></div>
+    </div>
+
+    <h2 style="margin-top:1.6rem">How the lesson works</h2>
+    <p class="lead">You will move through nine short stages. Each one builds on the last — learn the words, then use them in grammar, speaking and writing.</p>
+    <div class="grid cards-3" style="margin-top:1rem">
+      <div class="tile"><div class="ico">📚</div><h3>1–2 · Vocabulary</h3><p style="margin:0;color:var(--muted);font-size:.9rem">20 key words with audio, then flip-flashcards to memorise them.</p></div>
+      <div class="tile"><div class="ico">🎮</div><h3>3 · Practice</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Eight interactive games to lock the vocabulary in.</p></div>
+      <div class="tile"><div class="ico">✍️</div><h3>4–5 · Grammar</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Six grammar points, clearly explained and practised.</p></div>
+      <div class="tile"><div class="ico">💬</div><h3>6 · Speaking</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Ordering food, role-plays, a recipe and personal questions.</p></div>
+      <div class="tile"><div class="ico">📝</div><h3>7 · Writing</h3><p style="margin:0;color:var(--muted);font-size:.9rem">From single sentences to a menu and a shopping-habits report.</p></div>
+      <div class="tile"><div class="ico">🏆</div><h3>8 · Review</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Recap, common mistakes and a final scored quiz.</p></div>
+    </div>
+
+    <div class="meta-row">
+      <span class="meta-chip">⏱️ <b>Time:</b>&nbsp;90–120 min</span>
+      <span class="meta-chip">🎚️ <b>Level:</b>&nbsp;CEFR B1</span>
+      <span class="meta-chip">🔤 <b>New words:</b>&nbsp;20</span>
+      <span class="meta-chip">🧩 <b>Grammar points:</b>&nbsp;6</span>
+      <span class="meta-chip">🔊 <b>Tip:</b>&nbsp;click any speaker to hear it</span>
+    </div>
+  </section>
+
+  <!-- ===================== 2 · VOCABULARY ===================== -->
+  <section class="section" id="vocab">
+    <span class="section__eyebrow">📚 Vocabulary presentation</span>
+    <h2>20 key words for food, dining &amp; shopping</h2>
+    <p class="lead">The words are grouped into four themes. Click the <span class="speak sm" style="display:inline-grid;vertical-align:middle;pointer-events:none">🔊</span> speaker on any card to hear the word, then read the example sentence.</p>
+    <div id="vocabContainer"></div>
+  </section>
+
+  <!-- ===================== 3 · FLASHCARDS ===================== -->
+  <section class="section" id="flash">
+    <span class="section__eyebrow">🎴 Interactive flashcards</span>
+    <h2>Test your memory</h2>
+    <p class="lead">Tap the card to flip it. See the word and pronunciation on the front; the meaning and an example on the back. Shuffle the deck to challenge yourself.</p>
+
+    <div class="flash-wrap">
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard — tap to flip">
+        <div class="flashcard__inner">
+          <div class="flashface flashface--front">
+            <div class="ico" id="fcIco">🤝</div>
+            <div class="word" id="fcWord">word</div>
+            <div class="ipa" id="fcIpa">/ipa/</div>
+            <div id="fcSpeakFront"></div>
+            <div class="hint">tap to flip →</div>
+          </div>
+          <div class="flashface flashface--back">
+            <div class="mean" id="fcMean">meaning</div>
+            <div class="ex" id="fcEx">example</div>
+            <div class="hint">← tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-controls">
+        <button class="btn btn--sm" id="fcPrev" type="button">← Previous</button>
+        <span class="flash-counter" id="fcCounter">1 / 20</span>
+        <button class="btn btn--sm" id="fcNext" type="button">Next →</button>
+      </div>
+      <div class="flash-controls">
+        <button class="btn btn--sm btn--primary" id="fcFlip" type="button">🔄 Flip card</button>
+        <button class="btn btn--sm" id="fcShuffle" type="button">🔀 Shuffle deck</button>
+        <button class="btn btn--sm" id="fcReset" type="button">↺ Reset order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4 · VOCABULARY PRACTICE ===================== -->
+  <section class="section" id="vpractice">
+    <span class="section__eyebrow">🎮 Vocabulary practice</span>
+    <h2>Practise the new words</h2>
+    <p class="lead">Eight different games. Every word appears at least once. You get instant feedback, and your score updates as you go.</p>
+
+    <div class="activity" id="actMCQ"></div>
+    <div class="activity" id="actMatchMean"></div>
+    <div class="activity" id="actMatchIpa"></div>
+    <div class="activity" id="actListen"></div>
+    <div class="activity" id="actFill"></div>
+    <div class="activity" id="actScramble"></div>
+    <div class="activity" id="actOdd"></div>
+    <div class="activity" id="actSort"></div>
+  </section>
+
+  <!-- ===================== 5 · GRAMMAR PRESENTATION ===================== -->
+  <section class="section" id="grammar">
+    <span class="section__eyebrow">🧩 Grammar presentation</span>
+    <h2>Six grammar points for Module 3</h2>
+    <p class="lead">Use the tabs to study each point. You will see the <b>form</b>, <b>when to use it</b>, the <b>mistakes to avoid</b>, and natural examples using this lesson's vocabulary. Click 🔊 to hear each example.</p>
+
+    <div class="grammar-tabs" role="tablist" aria-label="Grammar points">
+      <button class="gtab active" data-gpanel="g1" role="tab">1 · Relative clauses</button>
+      <button class="gtab" data-gpanel="g2" role="tab">2 · Modals: certainty &amp; politeness</button>
+      <button class="gtab" data-gpanel="g3" role="tab">3 · Passive voice</button>
+      <button class="gtab" data-gpanel="g4" role="tab">4 · Causatives (have/get sth done)</button>
+      <button class="gtab" data-gpanel="g5" role="tab">5 · Advanced comparison</button>
+      <button class="gtab" data-gpanel="g6" role="tab">6 · Present perfect &amp; continuous</button>
+    </div>
+
+    <!-- G1 -->
+    <div class="gpanel active" id="g1" role="tabpanel">
+      <h3>Relative clauses <span class="tip-inline">defining &amp; reduced</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Refers to</th><th>Pronoun</th><th>Example</th></tr>
+          <tr><td>People</td><td><b>who / that</b></td><td>the waiter <b>who</b> served us</td></tr>
+          <tr><td>Things</td><td><b>which / that</b></td><td>the dish <b>which</b> I ordered</td></tr>
+          <tr><td>Places</td><td><b>where</b></td><td>the shop <b>where</b> I buy fruit</td></tr>
+          <tr><td>Possession</td><td><b>whose</b></td><td>the chef <b>whose</b> recipe won</td></tr>
+        </table>
+        <p style="margin:.5rem 0 0"><b>Reduced:</b> drop <i>who/which + be</i>. Active → <b>-ing</b> (the waiter <b>serving</b> us); passive → <b>past participle</b> (dishes <b>cooked</b> fresh).</p>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0">Use a <b>relative clause</b> to add information about a noun and join two ideas into one sentence. <b>Reduced</b> clauses make your English shorter and more natural.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">The restaurant what we visited was great.</span> → <span class="c">The restaurant that we visited was great.</span></span>
+          <span><span class="x">The chef who he cooked our meal is famous.</span> → <span class="c">The chef who cooked our meal is famous.</span></span>
+          <span><span class="x">A soup which made with herbs.</span> → <span class="c">A soup which is made with herbs / a soup made with herbs.</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0">In a defining clause, don't repeat the noun with a pronoun: <s>the dish that I ordered <b>it</b></s> → the dish that I ordered.</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="The waiter who served us recommended the vegetarian starter." aria-label="Listen to example">🔊</span><span>The <b>waiter who served us</b> recommended the <b>vegetarian</b> <b>starter</b>.</span></li>
+        <li><span class="speak sm" data-say="This is the shop where I found a real bargain." aria-label="Listen to example">🔊</span><span>This is the <b>shop where</b> I found a real <b>bargain</b>.</span></li>
+        <li><span class="speak sm" data-say="I love dishes made with fresh, ripe ingredients." aria-label="Listen to example">🔊</span><span>I love dishes <b>made with</b> fresh, <b>ripe</b> <b>ingredients</b>. <span class="tip-inline">reduced</span></span></li>
+      </ul>
+    </div>
+
+    <!-- G2 -->
+    <div class="gpanel" id="g2" role="tabpanel">
+      <h3>Modal verbs: certainty &amp; politeness <span class="tip-inline">must · might · can't</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Meaning</th><th>Modal + base verb</th></tr>
+          <tr><td>Sure it's true (90–100%)</td><td><b>must</b> be</td></tr>
+          <tr><td>Possible (maybe)</td><td><b>might / may / could</b> be</td></tr>
+          <tr><td>Sure it's NOT true</td><td><b>can't</b> be</td></tr>
+          <tr><td>Polite request / offer</td><td><b>Could / Would / May</b> I…? · <b>Would you</b> mind…?</td></tr>
+        </table>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0">Use these modals to say <b>how certain</b> you are (a guess based on evidence), and to be <b>polite</b> when ordering or asking for service.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">It must to be fresh.</span> → <span class="c">It must be fresh.</span></span>
+          <span><span class="x">This can be the best café. (meaning: it's clearly the best)</span> → <span class="c">This must be the best café.</span></span>
+          <span><span class="x">Can I to have the bill?</span> → <span class="c">Could I have the bill, please?</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0">The opposite of <b>must be</b> (sure it's true) is <b>can't be</b> (sure it's not true) — <u>not</u> <i>mustn't be</i>.</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="This café is always full, so it must be popular." aria-label="Listen to example">🔊</span><span>This café is always full, so it <b>must be</b> popular.</span></li>
+        <li><span class="speak sm" data-say="The soup can't be cold; the waiter has just brought it." aria-label="Listen to example">🔊</span><span>The soup <b>can't be</b> cold; the <b>waiter</b> has just brought it.</span></li>
+        <li><span class="speak sm" data-say="Could I have the menu, and might I ask for a discount?" aria-label="Listen to example">🔊</span><span><b>Could I</b> have the <b>menu</b>, and <b>might I</b> ask for a <b>discount</b>?</span></li>
+      </ul>
+    </div>
+
+    <!-- G3 -->
+    <div class="gpanel" id="g3" role="tabpanel">
+      <h3>Passive voice <span class="tip-inline">be + past participle</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Tense</th><th>Passive form</th><th>Example</th></tr>
+          <tr><td>Present simple</td><td>am / is / are + p.p.</td><td>The soup <b>is made</b> fresh.</td></tr>
+          <tr><td>Past simple</td><td>was / were + p.p.</td><td>The bill <b>was paid</b>.</td></tr>
+          <tr><td>Present perfect</td><td>has / have been + p.p.</td><td>The order <b>has been taken</b>.</td></tr>
+          <tr><td>The doer</td><td><b>by</b> + agent (optional)</td><td>…made <b>by the chef</b>.</td></tr>
+        </table>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0">Use the <b>passive</b> when the action or result matters more than who does it, or the doer is unknown — very common in <b>recipes, menus and product information</b>.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">This dish is cook fresh every day.</span> → <span class="c">This dish is cooked fresh every day.</span></span>
+          <span><span class="x">The vegetables are chopping first.</span> → <span class="c">The vegetables are chopped first.</span></span>
+          <span><span class="x">The cake was make by my mum.</span> → <span class="c">The cake was made by my mum.</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0">Always use the <b>past participle</b>: make → made, cook → cooked, buy → bought, pay → paid, take → taken.</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="The bread is baked fresh every morning." aria-label="Listen to example">🔊</span><span>The bread <b>is baked</b> fresh every morning.</span></li>
+        <li><span class="speak sm" data-say="First, the vegetables are chopped and then they are fried." aria-label="Listen to example">🔊</span><span>First, the vegetables <b>are chopped</b> and then they <b>are fried</b>.</span></li>
+        <li><span class="speak sm" data-say="Our groceries have been delivered to the door." aria-label="Listen to example">🔊</span><span>Our <b>groceries</b> <b>have been delivered</b> to the door.</span></li>
+      </ul>
+    </div>
+
+    <!-- G4 -->
+    <div class="gpanel" id="g4" role="tabpanel">
+      <h3>Causatives <span class="tip-inline">have / get something done</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Structure</th><th>Example</th></tr>
+          <tr><td><b>have</b> + object + past participle</td><td>We <b>had the table booked</b>.</td></tr>
+          <tr><td><b>get</b> + object + past participle</td><td>I <b>got the cake delivered</b>.</td></tr>
+          <tr><td>Question</td><td>Where did you <b>have the meal cooked</b>?</td></tr>
+        </table>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0">Use the <b>causative</b> when <b>someone else does a service for you</b> — you arrange it, but you don't do it yourself. <b>get</b> is a little more informal than <b>have</b>.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">We had delivered the groceries.</span> → <span class="c">We had the groceries delivered.</span></span>
+          <span><span class="x">I want to get repaired the oven.</span> → <span class="c">I want to get the oven repaired.</span></span>
+          <span><span class="x">She had cooked the meal (by a chef).</span> → <span class="c">She had the meal cooked (by a chef).</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0">Word order matters: <b>have / get + THING + past participle</b>. "I <b>had my hair cut</b>" (a barber did it) ≠ "I <b>have cut</b> my hair" (I did it myself).</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="We had the groceries delivered to save time." aria-label="Listen to example">🔊</span><span>We <b>had</b> the <b>groceries</b> <b>delivered</b> to save time.</span></li>
+        <li><span class="speak sm" data-say="You can get the meal cooked and packed at the deli counter." aria-label="Listen to example">🔊</span><span>You can <b>get</b> the meal <b>cooked</b> and packed at the deli counter.</span></li>
+        <li><span class="speak sm" data-say="They had a big cake made for the party." aria-label="Listen to example">🔊</span><span>They <b>had</b> a big cake <b>made</b> for the party.</span></li>
+      </ul>
+    </div>
+
+    <!-- G5 -->
+    <div class="gpanel" id="g5" role="tabpanel">
+      <h3>Advanced comparison <span class="tip-inline">far/much + -er · not as … as</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Structure</th><th>Example</th></tr>
+          <tr><td>Emphasis: <b>far / much / a lot</b> + comparative</td><td>The market is <b>far cheaper</b>.</td></tr>
+          <tr><td><b>not as … as</b> / <b>not nearly as … as</b></td><td>It's <b>not nearly as</b> expensive <b>as</b> the mall.</td></tr>
+          <tr><td>Small difference: <b>a bit / slightly</b> + comparative</td><td><b>slightly</b> fresher</td></tr>
+          <tr><td>Parallel: <b>the</b> + comp, <b>the</b> + comp</td><td><b>The</b> fresher the food, <b>the</b> better the meal.</td></tr>
+          <tr><td>Change: comp <b>and</b> comp</td><td>Prices get <b>higher and higher</b>.</td></tr>
+        </table>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0">Use these to make <b>precise comparisons</b> — how big the difference is, or how two things change together — when comparing products, prices and shops.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">This shop is more cheaper than the market.</span> → <span class="c">This shop is much cheaper than the market.</span></span>
+          <span><span class="x">It isn't as cheaper as the market.</span> → <span class="c">It isn't as cheap as the market.</span></span>
+          <span><span class="x">The more fresh, the more good.</span> → <span class="c">The fresher the food, the better it is.</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0">Strengthen a comparative with <b>far / much / a lot</b> — never with <i>very</i>: <s>very cheaper</s> → <b>much cheaper</b>.</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="The supermarket is far cheaper than the corner shop." aria-label="Listen to example">🔊</span><span>The supermarket is <b>far cheaper than</b> the corner shop.</span></li>
+        <li><span class="speak sm" data-say="This café isn't nearly as crowded as the one downtown." aria-label="Listen to example">🔊</span><span>This café <b>isn't nearly as crowded as</b> the one downtown.</span></li>
+        <li><span class="speak sm" data-say="The riper the fruit, the sweeter it tastes." aria-label="Listen to example">🔊</span><span><b>The</b> <b>riper</b> the fruit, <b>the</b> sweeter it tastes.</span></li>
+      </ul>
+    </div>
+
+    <!-- G6 -->
+    <div class="gpanel" id="g6" role="tabpanel">
+      <h3>Present perfect &amp; continuous <span class="tip-inline">+ trend markers</span></h3>
+      <div class="callout callout--form">
+        <h4>🔧 Form</h4>
+        <table class="form-table">
+          <tr><th>Tense</th><th>Structure</th><th>Example</th></tr>
+          <tr><td>Present perfect</td><td>have / has + past participle</td><td>Online sales <b>have risen</b>.</td></tr>
+          <tr><td>Present perfect continuous</td><td>have / has been + <b>-ing</b></td><td>People <b>have been shopping</b> online more.</td></tr>
+        </table>
+        <p style="margin:.5rem 0 0"><b>Trend / report markers:</b> overall · on the whole · in general · according to the survey · the number of… has risen / fallen.</p>
+      </div>
+      <div class="callout callout--use">
+        <h4>🎯 Usage</h4>
+        <p style="margin:0"><b>Present perfect</b> = a completed change with a result now (a finished trend, an experience). <b>Present perfect continuous</b> = an activity that has been <b>going on</b> and may continue (recent, ongoing habits). Use with <b>for / since</b> and trend markers to <b>report results</b>.</p>
+      </div>
+      <div class="callout callout--mistake">
+        <h4>⚠️ Common mistakes</h4>
+        <div class="wrong-right">
+          <span><span class="x">I am shopping online since 2020.</span> → <span class="c">I have been shopping online since 2020.</span></span>
+          <span><span class="x">She has been shopping online since three years.</span> → <span class="c">She has been shopping online for three years.</span></span>
+          <span><span class="x">Prices have been risen sharply.</span> → <span class="c">Prices have risen sharply.</span></span>
+        </div>
+      </div>
+      <div class="callout callout--tip">
+        <h4>💡 Tip</h4>
+        <p style="margin:0"><b>for</b> + a length of time (for three years); <b>since</b> + a starting point (since 2020, since March).</p>
+      </div>
+      <ul class="ex-list">
+        <li><span class="speak sm" data-say="According to the survey, online sales have risen sharply this year." aria-label="Listen to example">🔊</span><span>According to the survey, online sales <b>have risen</b> sharply this year.</span></li>
+        <li><span class="speak sm" data-say="More and more people have been buying their groceries online." aria-label="Listen to example">🔊</span><span>More and more people <b>have been buying</b> their <b>groceries</b> online.</span></li>
+        <li><span class="speak sm" data-say="Overall, shoppers have been looking for bigger discounts since the prices went up." aria-label="Listen to example">🔊</span><span>Overall, shoppers <b>have been looking</b> for bigger <b>discounts</b> since the prices went up.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 6 · GRAMMAR PRACTICE ===================== -->
+  <section class="section" id="gpractice">
+    <span class="section__eyebrow">✍️ Grammar practice</span>
+    <h2>Put the grammar to work</h2>
+    <p class="lead">Six exercise types covering all six grammar points. Read the feedback after each one — it explains <i>why</i>.</p>
+
+    <div class="activity" id="gActMCQ"></div>
+    <div class="activity" id="gActFill"></div>
+    <div class="activity" id="gActTransform"></div>
+    <div class="activity" id="gActError"></div>
+    <div class="activity" id="gActOrder"></div>
+    <div class="activity" id="gActDialogue"></div>
+  </section>
+
+  <!-- ===================== 7 · SPEAKING ===================== -->
+  <section class="section" id="speaking">
+    <span class="section__eyebrow">💬 Speaking activities</span>
+    <h2>Talk about food, order a meal and go shopping</h2>
+    <p class="lead">Work with a partner if you can, or speak aloud on your own. <b>Click 🔊 and repeat</b> the difficult words before you answer.</p>
+
+    <div class="usefulbox">
+      <h4>🗣️ Useful language — listen &amp; repeat</h4>
+      <div class="useful-grid" id="speakUseful"></div>
+    </div>
+
+    <div class="task-card">
+      <h4>🔥 1 · Warm-up discussion</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Think for a moment, then answer in full sentences.</p>
+      <div class="qprompt"><span class="b">a</span><span>What are your favourite <b>ingredients</b> <span class="speak sm" data-say="ingredients" aria-label="Listen to ingredients">🔊</span> to cook with? Are you a <b>vegetarian</b> <span class="speak sm" data-say="vegetarian" aria-label="Listen to vegetarian">🔊</span>?</span></div>
+      <div class="qprompt"><span class="b">b</span><span>How often do you eat out or order a takeaway? What do you usually order as a <b>starter</b> <span class="speak sm" data-say="starter" aria-label="Listen to starter">🔊</span>?</span></div>
+      <div class="qprompt"><span class="b">c</span><span>Do you prefer shopping online or in store? Have you found a good <b>bargain</b> <span class="speak sm" data-say="bargain" aria-label="Listen to bargain">🔊</span> recently?</span></div>
+    </div>
+
+    <div class="task-card">
+      <h4>🤝 2 · Pair-work — "My weekly menu"</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Production task from the module. Use <b>relative clauses</b> (<i>which, that, who</i>) to describe your dishes.</p>
+      <ol style="margin:.2rem 0 .6rem;padding-left:1.2rem">
+        <li>Tell your partner what you eat on a typical day, from breakfast to dinner.</li>
+        <li>Listen to your partner and find <b>three differences</b> between your food choices.</li>
+      </ol>
+      <button class="btn btn--sm" type="button" data-say="My favourite meal is a salad that has fresh vegetables and cheese, which I buy at the market. I usually cook food which is quick and healthy.">🔊 Hear a model answer</button>
+    </div>
+
+    <div class="task-card">
+      <h4>🎭 3 · Role-play — Waiter &amp; customer</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Take a role card. Use <b>modal verbs</b> for politeness (Could/Would/May I…?) and for certainty (must, might, can't) when you guess about a dish.</p>
+      <div class="role-cards">
+        <div class="role a"><b>Student A — Customer</b><p style="margin:.4rem 0 0;font-size:.92rem">Order a starter and a main course from the <b>menu</b>. One dish is a problem — it's too cold or too salty. Complain politely and ask for the <b>bill</b>.</p></div>
+        <div class="role b"><b>Student B — Waiter</b><p style="margin:.4rem 0 0;font-size:.92rem">Greet the customer, take the order, answer questions, and respond politely to the complaint. Offer a solution.</p></div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <h4>🔎 4 · Information gap — Compare two shops</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Don't show your card. Ask about your partner's shop ("How much are the tomatoes?", "Is there a discount?", "Can I get a refund?"), then <b>compare</b> using <b>advanced comparison structures</b> (<i>far cheaper, not nearly as … as, the … the …</i>) and decide where to buy.</p>
+      <div class="role-cards">
+        <div class="role a"><b>Student A — Corner shop</b>
+          <ul style="margin:.4rem 0 0;padding-left:1.1rem;font-size:.92rem">
+            <li>Tomatoes: <b>£2.50</b> a kilo</li>
+            <li>Discount: <b>no</b></li>
+            <li>Refunds: <b>with a receipt</b></li>
+            <li>Location: <b>very convenient</b>, but a bit pricey</li>
+          </ul>
+        </div>
+        <div class="role b"><b>Student B — Big supermarket</b>
+          <ul style="margin:.4rem 0 0;padding-left:1.1rem;font-size:.92rem">
+            <li>Tomatoes: <b>£1.80</b> a kilo</li>
+            <li>Discount: <b>10% this week</b></li>
+            <li>Refunds: <b>easy, any time</b></li>
+            <li>Location: <b>cheaper</b>, but further away and crowded</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <h4>🖼️ 5 · Picture description — the market stall</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Describe this market stall. What food can you see? Use <b>relative clauses</b> and the <b>passive</b> (e.g. "the bread that is baked here").</p>
+      <div class="scene" role="img" aria-label="A market stall with apples, bread, cheese, fish, grapes, carrots and a shopping basket">🍎 🍞 🧀 🐟 🍇 🥕 🧺</div>
+      <div class="qprompt"><span class="b">›</span><span>Start like this: "This is a busy market stall. The apples, which look really <b>ripe</b>, are grown locally, and the bread that is <b>baked</b> here is still warm…"</span></div>
+    </div>
+
+    <div class="task-card">
+      <h4>💡 6 · Personalisation</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Speak about your real life. Try to use the <b>present perfect</b> and <b>present perfect continuous</b>, and <b>advanced comparison</b>.</p>
+      <div class="qprompt"><span class="b">a</span><span>How long have you been doing your <b>groceries</b> <span class="speak sm" data-say="groceries" aria-label="Listen to groceries">🔊</span> the same way? Has anything changed recently?</span></div>
+      <div class="qprompt"><span class="b">b</span><span>Is eating out in your city <b>far more</b> expensive than cooking at home? Explain.</span></div>
+      <div class="qprompt"><span class="b">c</span><span>Describe a dish you can cook. Which <b>cooking verbs</b> (chop, boil, fry, stir, bake) do you use?</span></div>
+    </div>
+
+    <div class="task-card">
+      <h4>🎧 7 · Guided conversation — ordering in a café</h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Press 🔊 to hear each line, repeat it, then practise the whole dialogue with a partner.</p>
+      <div id="guidedDialogue"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 · WRITING ===================== -->
+  <section class="section" id="writing">
+    <span class="section__eyebrow">📝 Writing activities</span>
+    <h2>From single sentences to a menu &amp; a shopping report</h2>
+    <p class="lead">Work through the steps in order. Each one gives you more freedom. Reveal a model answer when you finish — but try yourself first!</p>
+
+    <div class="usefulbox">
+      <h4>🧰 Useful words for writing — listen &amp; check spelling</h4>
+      <div class="useful-grid" id="writeUseful"></div>
+    </div>
+
+    <!-- Step 1: controlled sentence completion -->
+    <div class="task-card">
+      <h4>① Sentence completion <span class="tip-inline">controlled</span></h4>
+      <p style="margin:.2rem 0 .7rem;color:var(--muted)">Finish each sentence about food and shopping.</p>
+      <div class="gap-line" style="margin-bottom:.6rem">For this recipe you need some <input class="inp" placeholder="an ingredient" aria-label="ingredient"> and a few <input class="inp" placeholder="plural food" aria-label="plural food">.</div>
+      <div class="gap-line" style="margin-bottom:.6rem">First you <input class="inp" placeholder="a cooking verb" aria-label="cooking verb"> the vegetables, then you serve them.</div>
+      <div class="gap-line">I usually buy my <input class="inp" placeholder="noun" aria-label="noun"> at <input class="inp" style="min-width:200px" placeholder="a shop / place" aria-label="place"> because it's cheaper.</div>
+      <div class="btn-row">
+        <button class="btn btn--sm" type="button" data-model="m-w1">👁️ Show example answers</button>
+      </div>
+      <div class="model" id="m-w1"><h5>Example answers</h5>
+        For this recipe you need some <b>cheese</b> and a few <b>tomatoes</b>. First you <b>chop</b> the vegetables, then you serve them. I usually buy my <b>groceries</b> at <b>the local market</b> because it's cheaper.
+      </div>
+    </div>
+
+    <!-- Step 2: guided sentence writing -->
+    <div class="task-card">
+      <h4>② Guided sentence writing <span class="tip-inline">use the grammar</span></h4>
+      <p style="margin:.2rem 0 .7rem;color:var(--muted)">Write one full sentence for each instruction.</p>
+      <div class="qprompt"><span class="b">a</span><span>Describe a dish using a <i>relative clause</i> (<i>which / that / who</i>).</span></div>
+      <div class="qprompt"><span class="b">b</span><span>Write a sentence about how certain you are, using a <i>modal</i> (<i>must / might / can't</i>).</span></div>
+      <div class="qprompt"><span class="b">c</span><span>Compare two shops or dishes using an <i>advanced comparison</i> (<i>far cheaper, not as … as</i>).</span></div>
+      <textarea class="inp" id="w2text" placeholder="Write your three sentences here…" aria-label="Your sentences"></textarea>
+      <div class="btn-row">
+        <button class="btn btn--sm" type="button" data-model="m-w2">👁️ Show model answers</button>
+      </div>
+      <div class="model" id="m-w2"><h5>Model answers</h5>
+        a) This is a curry that has a lot of spices and vegetables which I grow myself.<br>
+        b) The restaurant is always fully booked, so it must be very good.<br>
+        c) The market is far cheaper than the supermarket, but it isn't nearly as convenient.
+      </div>
+    </div>
+
+    <!-- Step 3: rearranging sentences (interactive) -->
+    <div class="activity" id="wActReorder"></div>
+
+    <!-- Step 4: paragraph completion (interactive gap fill) -->
+    <div class="activity" id="wActParagraph"></div>
+
+    <!-- Step 5: guided paragraph writing -->
+    <div class="task-card">
+      <h4>⑤ Guided writing — Your menu <span class="tip-inline">freer</span></h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Write a short <b>menu</b> for a small café (a starter, a main course, a dessert and a drink), then describe one dish in 2–3 sentences. Use the checklist.</p>
+      <ul class="checklist">
+        <li><input type="checkbox"> List a <b>starter</b>, a <b>main course</b>, a <b>dessert</b> and a <b>drink</b>.</li>
+        <li><input type="checkbox"> Add a <b>price</b> for each item.</li>
+        <li><input type="checkbox"> Describe one dish using a <b>relative clause</b> and the <b>passive</b> (e.g. "a soup that is made fresh each day").</li>
+        <li><input type="checkbox"> Mark one dish <b>vegetarian</b> and say why it's a good choice.</li>
+      </ul>
+      <textarea class="inp" id="w5text" placeholder="Write your menu and description here…" aria-label="Your menu"></textarea>
+      <div class="counter" id="w5count">0 words</div>
+      <div class="btn-row">
+        <button class="btn btn--sm" type="button" data-model="m-w5">👁️ Show model menu</button>
+      </div>
+      <div class="model" id="m-w5"><h5>Model menu</h5>
+        <b>Starter:</b> Tomato soup — £4 · <b>Main:</b> Grilled chicken with rice — £9 · <b>Vegetarian main:</b> Cheese &amp; vegetable pasta — £8 · <b>Dessert:</b> Chocolate cake — £5 · <b>Drink:</b> Fresh orange juice — £3.<br>
+        Our cheese &amp; vegetable pasta is a great <b>vegetarian</b> choice. It is a dish <b>that is made</b> fresh every day, with <b>ripe</b> tomatoes <b>which are grown</b> locally and cheese <b>that is added</b> at the end.
+      </div>
+    </div>
+
+    <!-- Step 6: free writing -->
+    <div class="task-card">
+      <h4>⑥ Free writing — A report on shopping habits <span class="tip-inline">module production task</span></h4>
+      <p style="margin:.2rem 0 .6rem;color:var(--muted)">Write a short <b>report</b> of <b>80–100 words</b> on shopping habits, comparing <b>shopping online</b> and <b>shopping in store</b>. Use the <b>present perfect</b> / <b>present perfect continuous</b> and <b>trend markers</b> to report what has been changing.</p>
+      <div class="callout callout--tip" style="margin:.4rem 0 .7rem"><h4>💡 Plan</h4><p style="margin:0">1) The trend (what has been changing) · 2) Advantages of each way · 3) Disadvantages · 4) Overall conclusion. Markers: <i>overall, according to the survey, on the whole</i>.</p></div>
+      <textarea class="inp" id="w6text" style="min-height:140px" placeholder="According to our survey, shopping habits have been changing…" aria-label="Your report"></textarea>
+      <div class="counter" id="w6count">0 words</div>
+      <div class="btn-row">
+        <button class="btn btn--sm" type="button" data-model="m-w6">👁️ Show model answer</button>
+        <button class="btn btn--sm" type="button" data-say="According to our survey, shopping habits have been changing quickly. More and more people have been buying their groceries online because it is far more convenient and they can find better bargains. However, many shoppers still prefer stores, where they can check the quality and get a refund at once. On the other hand, online prices have fallen and delivery has improved. Overall, online shopping has grown steadily, but the high street has not disappeared. On the whole, people now use both.">🔊 Listen to the model</button>
+      </div>
+      <div class="model" id="m-w6"><h5>Model answer (≈ 95 words)</h5>
+        According to our survey, shopping habits <b>have been changing</b> quickly. More and more people <b>have been buying</b> their <b>groceries</b> online because it is <b>far more convenient</b> and they can find better <b>bargains</b>. <b>However</b>, many shoppers still prefer stores, where they can check the quality and get a <b>refund</b> at once. <b>On the other hand</b>, online prices <b>have fallen</b> and delivery has improved. <b>Overall</b>, online shopping <b>has grown</b> steadily, but the high street has not disappeared. <b>On the whole</b>, people now use both.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 · REVIEW ===================== -->
+  <section class="section" id="review">
+    <span class="section__eyebrow">🏆 Lesson review</span>
+    <h2>Bring it all together</h2>
+    <p class="lead">Review the words and grammar, check the common mistakes, then test yourself with the final quiz.</p>
+
+    <h3 style="margin-top:1.2rem">🔤 Vocabulary review &amp; pronunciation</h3>
+    <p style="color:var(--muted);margin:.1rem 0 .7rem;font-size:.92rem">Click 🔊 to hear each word. Press <b>"meaning"</b> to test yourself.</p>
+    <div class="review-vocab" id="reviewVocab"></div>
+
+    <h3 style="margin-top:1.6rem">🧩 Grammar summary</h3>
+    <div class="grid cards-2" style="margin-top:.6rem">
+      <div class="tile"><h3>Relative clauses</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>who</i> (people), <i>which/that</i> (things), <i>where</i> (places), <i>whose</i> (possession); reduce with <i>-ing</i> (active) or a past participle (passive).</p></div>
+      <div class="tile"><h3>Modals: certainty &amp; politeness</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>must</i> (sure), <i>might/could</i> (possible), <i>can't</i> (impossible) + base verb; <i>Could/Would/May I…?</i> for polite requests.</p></div>
+      <div class="tile"><h3>Passive voice</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>be</i> + past participle; use when the doer is unknown or unimportant (recipes, menus). <i>The soup is cooked fresh.</i></p></div>
+      <div class="tile"><h3>Causatives</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>have / get</i> + object + past participle — someone does a service for you. <i>We had the groceries delivered.</i></p></div>
+      <div class="tile"><h3>Advanced comparison</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>far/much</i> + comparative; <i>not (nearly) as … as</i>; <i>the</i> + comp, <i>the</i> + comp; comp <i>and</i> comp.</p></div>
+      <div class="tile"><h3>Present perfect &amp; continuous</h3><p style="margin:0;font-size:.9rem;color:var(--muted)"><i>have</i> + p.p. (a finished change/result), <i>have been</i> + <i>-ing</i> (ongoing); <i>for/since</i>; markers: <i>overall, according to the survey</i>.</p></div>
+    </div>
+
+    <h3 style="margin-top:1.6rem">⚠️ Common mistakes — fix &amp; remember</h3>
+    <ul class="ex-list" style="margin-top:.5rem">
+      <li><span class="speak sm" data-say="The restaurant that we visited was great." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">The restaurant what we visited…</span> → <b>The restaurant that we visited was great.</b></span></li>
+      <li><span class="speak sm" data-say="This dish is cooked fresh every day." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">This dish is cook fresh.</span> → <b>This dish is cooked fresh every day.</b></span></li>
+      <li><span class="speak sm" data-say="It must be fresh." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">It must to be fresh.</span> → <b>It must be fresh.</b></span></li>
+      <li><span class="speak sm" data-say="We had the groceries delivered." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">We had delivered the groceries.</span> → <b>We had the groceries delivered.</b></span></li>
+      <li><span class="speak sm" data-say="This shop is much cheaper than the market." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">This shop is more cheaper.</span> → <b>This shop is much cheaper than the market.</b></span></li>
+      <li><span class="speak sm" data-say="I have been shopping online since 2020." aria-label="Listen to correct sentence">🔊</span><span><span class="x" style="text-decoration:line-through;color:var(--error)">I am shopping online since 2020.</span> → <b>I have been shopping online since 2020.</b></span></li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem">📊 Final review quiz</h3>
+    <p style="color:var(--muted);margin:.1rem 0 .3rem;font-size:.92rem">Ten mixed questions on the vocabulary and grammar of this lesson.</p>
+    <div class="activity" id="finalQuiz"></div>
+
+    <h3 style="margin-top:1.4rem">🎯 Your lesson result</h3>
+    <div class="final-summary" id="finalStats">
+      <div class="stat"><div class="big" id="statPts">0</div><div class="lbl">Points earned</div></div>
+      <div class="stat"><div class="big" id="statPoss">0</div><div class="lbl">Points possible</div></div>
+      <div class="stat"><div class="big" id="statPct">0%</div><div class="lbl">Overall score</div></div>
+    </div>
+    <div class="result-banner" id="resultBanner"><div class="pct" id="resultPct">0%</div><div class="msg" id="resultMsg"></div></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" type="button" id="scrollTop">↑ Back to top</button>
+    </div>
+  </section>
+
+  <!-- SECTIONS-MARKER -->
+
+</main>
+
+<footer class="foot">
+  <p>Interactive English Lesson · Module 3 — Food, Dining &amp; Shopping · CEFR B1.<br>
+  Audio uses your browser's built-in speech. Best in Chrome, Edge or Safari with sound on. 🔊</p>
+</footer>
+
+<script>
+/* =========================================================================
+   CORE HELPERS
+   ========================================================================= */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+/* ---- Text-to-Speech (browser SpeechSynthesis API) ---- */
+let _voices = [];
+function loadVoices(){ _voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }
+if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(){
+  if(!_voices.length) loadVoices();
+  return _voices.find(v=>/en-GB/i.test(v.lang)) ||
+         _voices.find(v=>/en[-_]/i.test(v.lang)) ||
+         _voices.find(v=>/^en/i.test(v.lang)) || null;
+}
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice(); if(v){ u.voice = v; u.lang = v.lang; } else { u.lang='en-GB'; }
+  u.rate = 0.92; u.pitch = 1;
+  if(btn){ btn.classList.add('playing'); u.onend = ()=>btn.classList.remove('playing'); u.onerror=()=>btn.classList.remove('playing'); }
+  window.speechSynthesis.speak(u);
+}
+/* Build a reusable speak button */
+function speakBtn(text, cls=''){
+  return `<button class="speak ${cls}" type="button" aria-label="Listen to: ${String(text).replace(/"/g,'&quot;')}" data-say="${String(text).replace(/"/g,'&quot;')}">🔊</button>`;
+}
+/* Delegate clicks for any [data-say] speaker button */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-say]');
+  if(b){ speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---- Utilities ---- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* Normalise typed answers: lowercase, drop apostrophes, turn punctuation into spaces, collapse spaces.
+   This makes grading lenient (commas / apostrophes / full stops don't matter). */
+function norm(s){ return String(s).toLowerCase().replace(/['’`]/g,'').replace(/[.,!?;:"“”()]/g,' ').replace(/\s+/g,' ').trim(); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* =========================================================================
+   GLOBAL SCORE / PROGRESS
+   ========================================================================= */
+const SCORE = {};                 /* key -> {correct, total} */
+function setScore(key, correct, total){ SCORE[key] = {correct, total}; renderGlobal(); }
+function registerScore(key, total){ if(!SCORE[key]) SCORE[key] = {correct:0, total}; renderGlobal(); }
+function renderGlobal(){
+  let c=0, t=0;
+  for(const k in SCORE){ c += SCORE[k].correct; t += SCORE[k].total; }
+  const el = $('#globalPoints'); if(el) el.textContent = c + ' / ' + t;
+  const fs = $('#finalStats'); if(fs) updateFinalStats(c, t);
+}
+
+/* =========================================================================
+   LESSON DATA
+   ========================================================================= */
+const GROUPS = [
+  {name:"Food & Diet", ico:"🥗"},
+  {name:"Cooking Verbs", ico:"🍳"},
+  {name:"Restaurant & Menu", ico:"🍽️"},
+  {name:"Shops, Products & Prices", ico:"🛒"}
+];
+
+/* g = group index · ico · w = word · pos · ipa · ph = simple phonetic · mean · ex (HTML) */
+const VOCAB = [
+  {g:0, ico:"🥑", w:"ingredient",    pos:"noun",           ipa:"/ɪnˈɡriː.di.ənt/",  ph:"in-GREE-dee-uhnt",  mean:"one of the foods used to make a dish", ex:"Flour is the main <b>ingredient</b> in bread."},
+  {g:0, ico:"🥦", w:"vegetarian",    pos:"noun / adj",     ipa:"/ˌvedʒ.əˈteə.ri.ən/",ph:"vej-uh-TAIR-ee-uhn",mean:"a person who does not eat meat or fish", ex:"She has been a <b>vegetarian</b> for ten years."},
+  {g:0, ico:"🍌", w:"ripe",          pos:"adjective",      ipa:"/raɪp/",            ph:"RYPE",              mean:"(of fruit) fully grown and ready to eat", ex:"These bananas aren't <b>ripe</b> yet."},
+  {g:0, ico:"🧀", w:"dairy",         pos:"noun (uncount.)",ipa:"/ˈdeə.ri/",         ph:"DAIR-ee",           mean:"food made from milk, like cheese and yoghurt", ex:"I try to avoid <b>dairy</b> products."},
+  {g:0, ico:"🍿", w:"snack",         pos:"noun",           ipa:"/snæk/",            ph:"SNAK",              mean:"a small amount of food eaten between meals", ex:"I usually have a healthy <b>snack</b> in the afternoon."},
+
+  {g:1, ico:"🔪", w:"chop",          pos:"verb",           ipa:"/tʃɒp/",            ph:"CHOP",              mean:"to cut food into small pieces", ex:"<b>Chop</b> the onions finely."},
+  {g:1, ico:"🫧", w:"boil",          pos:"verb",           ipa:"/bɔɪl/",            ph:"BOYL",              mean:"to cook something in very hot water", ex:"<b>Boil</b> the pasta for ten minutes."},
+  {g:1, ico:"🍳", w:"fry",           pos:"verb",           ipa:"/fraɪ/",            ph:"FRY",               mean:"to cook something in hot oil", ex:"<b>Fry</b> the eggs in a little butter."},
+  {g:1, ico:"🥄", w:"stir",          pos:"verb",           ipa:"/stɜːr/",           ph:"STUR",              mean:"to mix food with a spoon", ex:"<b>Stir</b> the soup so it doesn't burn."},
+  {g:1, ico:"🍰", w:"bake",          pos:"verb",           ipa:"/beɪk/",            ph:"BAYK",              mean:"to cook food in an oven", ex:"I love <b>baking</b> cakes at the weekend."},
+
+  {g:2, ico:"📋", w:"menu",          pos:"noun",           ipa:"/ˈmen.juː/",        ph:"MEN-yoo",           mean:"a list of the dishes served in a restaurant", ex:"Can I see the <b>menu</b>, please?"},
+  {g:2, ico:"🥗", w:"starter",       pos:"noun",           ipa:"/ˈstɑː.tər/",       ph:"STAR-ter",          mean:"the first small dish of a meal", ex:"I'll have soup as a <b>starter</b>."},
+  {g:2, ico:"🧾", w:"bill",          pos:"noun",           ipa:"/bɪl/",             ph:"BIL",               mean:"the paper showing how much you must pay", ex:"Could we have the <b>bill</b>, please?"},
+  {g:2, ico:"📅", w:"book",          pos:"verb",           ipa:"/bʊk/",             ph:"BUUK",              mean:"to arrange a table in advance", ex:"I <b>booked</b> a table for two at eight."},
+  {g:2, ico:"🧑‍🍳", w:"waiter",        pos:"noun",           ipa:"/ˈweɪ.tər/",        ph:"WAY-ter",           mean:"a person who serves food in a restaurant", ex:"The <b>waiter</b> brought us the menu."},
+
+  {g:3, ico:"🏷️", w:"bargain",       pos:"noun",           ipa:"/ˈbɑː.ɡɪn/",        ph:"BAR-gin",           mean:"something you buy cheaply; a very good price", ex:"These shoes were a real <b>bargain</b>."},
+  {g:3, ico:"🧾", w:"receipt",       pos:"noun",           ipa:"/rɪˈsiːt/",         ph:"ri-SEET",           mean:"the paper proving you have paid", ex:"Keep the <b>receipt</b> in case you return it."},
+  {g:3, ico:"💸", w:"refund",        pos:"noun",           ipa:"/ˈriː.fʌnd/",       ph:"REE-fund",          mean:"money that is given back to you", ex:"They gave me a full <b>refund</b> for the broken kettle."},
+  {g:3, ico:"🔻", w:"discount",      pos:"noun",           ipa:"/ˈdɪs.kaʊnt/",      ph:"DIS-kownt",         mean:"a reduction in the normal price", ex:"Students get a ten percent <b>discount</b>."},
+  {g:3, ico:"🛍️", w:"groceries",     pos:"noun (plural)",  ipa:"/ˈɡrəʊ.sər.iz/",    ph:"GROH-sur-eez",      mean:"the food and goods you buy at a shop", ex:"I do the <b>groceries</b> every Saturday."}
+];
+const plain = s => String(s).replace(/<[^>]+>/g,"");
+
+/* ---- Vocabulary practice datasets ---- */
+const V_MCQ = [
+  {q:"One of the foods used to make a dish is an…", opts:["ingredient","starter","snack","receipt"], a:0, ex:"An <b>ingredient</b> is a food used to make a dish."},
+  {q:"A person who does not eat meat or fish is a…", opts:["waiter","vegetarian","landlord","pedestrian"], a:1, ex:"A <b>vegetarian</b> doesn't eat meat or fish."},
+  {q:"To cut food into small pieces is to…", opts:["boil","bake","chop","stir"], a:2, ex:"<b>Chop</b> = cut food into small pieces."},
+  {q:"The paper showing how much you must pay is the…", opts:["menu","bill","discount","snack"], a:1, ex:"The <b>bill</b> shows what you must pay."},
+  {q:"A reduction in the normal price is a…", opts:["refund","bargain","discount","receipt"], a:2, ex:"A <b>discount</b> is a reduction in price."},
+  {q:"Money that is given back to you is a…", opts:["refund","bill","bargain","discount"], a:0, ex:"A <b>refund</b> is money given back."},
+  {q:"To cook food in an oven is to…", opts:["fry","bake","boil","stir"], a:1, ex:"<b>Bake</b> = cook in an oven."},
+  {q:"(Of fruit) ready to eat =", opts:["ripe","dairy","crowded","spacious"], a:0, ex:"<b>Ripe</b> fruit is ready to eat."}
+];
+const V_MATCH_MEAN = [
+  {l:"ingredient", r:"a food used to make a dish"},
+  {l:"waiter",     r:"a person who serves food in a restaurant"},
+  {l:"bargain",    r:"something you buy at a very good price"},
+  {l:"groceries",  r:"the food and goods you buy at a shop"},
+  {l:"starter",    r:"the first small dish of a meal"},
+  {l:"refund",     r:"money that is given back to you"}
+];
+const V_MATCH_IPA = [
+  {l:"vegetarian", r:"/ˌvedʒ.əˈteə.ri.ən/"},
+  {l:"ingredient", r:"/ɪnˈɡriː.di.ənt/"},
+  {l:"receipt",    r:"/rɪˈsiːt/"},
+  {l:"groceries",  r:"/ˈɡrəʊ.sər.iz/"},
+  {l:"discount",   r:"/ˈdɪs.kaʊnt/"},
+  {l:"menu",       r:"/ˈmen.juː/"}
+];
+const V_LISTEN = [
+  {word:"receipt",    opts:["receipt","reciept","recipt","receit"], a:0},
+  {word:"vegetarian", opts:["vegitarian","vegetarian","vegeterian","vegatarian"], a:1},
+  {word:"bargain",    opts:["bargain","bargin","bargein","bargian"], a:0},
+  {word:"ingredient", opts:["ingredient","ingrediant","ingredent","ingrediont"], a:0},
+  {word:"groceries",  opts:["grocerys","groceries","groserries","groceryes"], a:1},
+  {word:"discount",   opts:["discount","diskount","discownt","disscount"], a:0}
+];
+const V_FILL_BANK = ["chop","booked","refund","ripe","snack","menu"];
+const V_FILL = [
+  {before:"Please ", after:" the carrots into small pieces.", ans:["chop"]},
+  {before:"I ", after:" a table for four at the new restaurant.", ans:["booked"]},
+  {before:"The shirt was too small, so I asked for a ", after:".", ans:["refund"]},
+  {before:"Don't eat that banana yet — it isn't ", after:".", ans:["ripe"]},
+  {before:"I was hungry, so I had a quick ", after:" before lunch.", ans:["snack"]},
+  {before:"Can I see the ", after:", please? I'd like to order.", ans:["menu"]}
+];
+const V_SCRAMBLE = [
+  {word:"ingredient", hint:"a food used to make a dish"},
+  {word:"discount",   hint:"a reduction in the price"},
+  {word:"waiter",     hint:"serves food in a restaurant"},
+  {word:"dairy",      hint:"cheese, milk and yoghurt"},
+  {word:"bargain",    hint:"a very good, cheap price"},
+  {word:"starter",    hint:"the first dish of a meal"}
+];
+const V_ODD = [
+  {opts:["chop","boil","fry","menu"], a:3, ex:"<b>Menu</b> is a noun; the others are cooking verbs."},
+  {opts:["starter","bill","waiter","bargain"], a:3, ex:"A <b>bargain</b> is about shopping; the others are restaurant words."},
+  {opts:["discount","refund","receipt","stir"], a:3, ex:"<b>Stir</b> is a cooking verb; the others relate to shopping/prices."},
+  {opts:["ripe","dairy","snack","waiter"], a:3, ex:"A <b>waiter</b> is a person; the others are food words."},
+  {opts:["book","chop","bake","groceries"], a:3, ex:"<b>Groceries</b> is a noun; the others are verbs."}
+];
+
+/* ---- Speaking ---- */
+const SPEAK_USEFUL = [
+  {t:"Could I have the menu, please?",       ipa:"/ˈmen.juː/"},
+  {t:"I'd like a starter and a main course.",ipa:"/ˈstɑː.tər/"},
+  {t:"How much is this / are these?",        ipa:""},
+  {t:"Is there a discount on this?",         ipa:"/ˈdɪs.kaʊnt/"},
+  {t:"Could we have the bill, please?",      ipa:"/bɪl/"},
+  {t:"This is a real bargain!",              ipa:"/ˈbɑː.ɡɪn/"}
+];
+const GUIDED = [
+  {who:"A", text:"Good morning! Could I see the menu, please?"},
+  {who:"B", text:"Of course. Here you are. Would you like something to drink first?"},
+  {who:"A", text:"Yes, I'd like a fresh orange juice, please."},
+  {who:"B", text:"And are you ready to order? We have a lovely soup as a starter."},
+  {who:"A", text:"That sounds good. I'll have the soup, and then the pasta."},
+  {who:"B", text:"Is the vegetarian pasta all right? It has cheese and vegetables."},
+  {who:"A", text:"Perfect. Could you bring the bill after the main course, please?"},
+  {who:"B", text:"No problem at all. Your food won't be long. Enjoy your meal!"}
+];
+
+/* ---- Writing ---- */
+const WRITE_USEFUL = [
+  {t:"ingredient",  ipa:"/ɪnˈɡriː.di.ənt/"},
+  {t:"vegetarian",  ipa:"/ˌvedʒ.əˈteə.ri.ən/"},
+  {t:"groceries",   ipa:"/ˈɡrəʊ.sər.iz/"},
+  {t:"discount",    ipa:"/ˈdɪs.kaʊnt/"},
+  {t:"convenient",  ipa:"/kənˈviː.ni.ənt/"},
+  {t:"however",     ipa:"/haʊˈev.ər/"}
+];
+const W_REORDER = [
+  "I do most of my grocery shopping online.",
+  "There are usually good discounts and bargains on the website.",
+  "It is very convenient because it saves me a lot of time.",
+  "However, I sometimes wait a few days for the delivery.",
+  "Overall, shopping online is the best choice for me."
+];
+const W_PARA_BANK = ["bought","ripe","some","were","bargain","fresh"];
+const W_PARA_ANS = [["bought"],["ripe"],["some"],["were"],["bargain"],["fresh"]];
+
+/* ---- Grammar practice datasets ---- */
+const G_MCQ = [
+  {q:"The waiter ___ served us was very friendly.", opts:["who","which","where","what"], a:0, ex:"People → <b>who</b> (or that)."},
+  {q:"This is the shop ___ I found the bargain.", opts:["which","who","where","whose"], a:2, ex:"Places → <b>where</b>."},
+  {q:"The café is always full, so it ___ be popular.", opts:["can't","must","might not","mustn't"], a:1, ex:"Sure it's true → <b>must be</b>."},
+  {q:"There's steam rising, so the soup ___ be cold.", opts:["must","can't","should","might"], a:1, ex:"Sure it's NOT true → <b>can't be</b>."},
+  {q:"In this recipe, the vegetables ___ before they are fried.", opts:["are chopped","are chopping","chop","chopped"], a:0, ex:"Passive present → <b>are + past participle</b>."},
+  {q:"We were busy, so we ___ the groceries delivered.", opts:["had","made","have been","did"], a:0, ex:"Causative → <b>have + object + past participle</b>."},
+  {q:"You should ___ the oven repaired before you bake.", opts:["get","make","have been","do"], a:0, ex:"Causative → <b>get sth done</b>."},
+  {q:"The market is ___ cheaper than the mall.", opts:["far","very","more","so"], a:0, ex:"Emphasis on comparative → <b>far / much</b> (not <i>very</i>)."},
+  {q:"___ riper the fruit, ___ sweeter it tastes.", opts:["The … the","More … more","A … the","The … a"], a:0, ex:"Parallel comparison → <b>the + comp, the + comp</b>."},
+  {q:"I ___ online all morning looking for a discount.", opts:["have been shopping","have shopped","am shopping","shop"], a:0, ex:"Ongoing recent activity → <b>present perfect continuous</b>."}
+];
+const G_FILL = [
+  {before:"The chef ", after:" cooked our meal is very famous.", ans:["who","that"], hint:"relative pronoun (people)"},
+  {before:"The dish ", after:" fresh every day is the vegetable curry.", ans:["made","cooked"], hint:"reduced relative (passive)"},
+  {before:"This café is always busy, so it ", after:" be good.", ans:["must"], hint:"certainty"},
+  {before:"The order ", after:" taken by a very polite waiter.", ans:["was"], hint:"passive (past)"},
+  {before:"We had the groceries ", after:" to our door.", ans:["delivered"], hint:"causative"},
+  {before:"The supermarket is ", after:" cheaper than the corner shop.", ans:["far","much","a lot"], hint:"emphasis"},
+  {before:"Online sales ", after:" risen sharply this year.", ans:["have"], hint:"present perfect"},
+  {before:"She has ", after:" shopping online since March.", ans:["been"], hint:"present perfect continuous"}
+];
+const G_TRANSFORM = [
+  {label:"Join with a relative clause: <i>“This is the waiter. He served us yesterday.”</i>", ans:["this is the waiter who served us yesterday","this is the waiter that served us yesterday"], model:"This is the waiter who served us yesterday."},
+  {label:"Make it passive: <i>“The chef cooks the soup fresh every day.”</i>", ans:["the soup is cooked fresh every day","the soup is cooked fresh every day by the chef"], model:"The soup is cooked fresh every day (by the chef)."},
+  {label:"Use a causative: <i>“Someone delivered our groceries.”</i> (We…)", ans:["we had our groceries delivered","we got our groceries delivered"], model:"We had our groceries delivered."},
+  {label:"Show certainty with <i>can't</i>: <i>“I'm sure this isn't fresh.”</i>", ans:["this can't be fresh","this cant be fresh"], model:"This can't be fresh."},
+  {label:"Use present perfect continuous: <i>“She started shopping online in 2020 and still does.”</i>", ans:["she has been shopping online since 2020","shes been shopping online since 2020"], model:"She has been shopping online since 2020."}
+];
+const G_ERROR = [
+  {label:"The restaurant <b>what</b> we visited was great.", ans:["the restaurant that we visited was great","the restaurant which we visited was great"], model:"The restaurant that we visited was great."},
+  {label:"This dish is <b>cook</b> fresh every morning.", ans:["this dish is cooked fresh every morning"], model:"This dish is cooked fresh every morning."},
+  {label:"It <b>must to be</b> the best café in town.", ans:["it must be the best café in town","it must be the best cafe in town"], model:"It must be the best café in town."},
+  {label:"We <b>had delivered</b> the pizza to our house.", ans:["we had the pizza delivered to our house"], model:"We had the pizza delivered to our house."},
+  {label:"This shop is <b>more cheaper</b> than the market.", ans:["this shop is much cheaper than the market","this shop is far cheaper than the market","this shop is cheaper than the market"], model:"This shop is much cheaper than the market."},
+  {label:"I have been shopping online <b>since</b> three years.", ans:["i have been shopping online for three years","ive been shopping online for three years"], model:"I have been shopping online for three years."}
+];
+const G_ORDER = [
+  ["The","waiter","who","served","us","was","very","polite"],
+  ["The","soup","is","made","with","fresh","herbs"],
+  ["We","had","the","table","booked","for","eight"],
+  ["Prices","have","been","rising","all","year"]
+];
+const G_DIALOGUE = [
+  {who:"A", pre:"That's the shop ", opts:["who","which","where"], a:2, post:" I found a great bargain."},
+  {who:"B", pre:"Really? This jacket ", opts:["must","can't","should"], a:0, post:" be expensive — it looks designer."},
+  {who:"A", pre:"Actually it's ", opts:["far","very","more"], a:0, post:" cheaper than the mall."},
+  {who:"B", pre:"Nice. Prices here ", opts:["have","has","are"], a:0, post:" fallen a lot this month."},
+  {who:"A", pre:"I've ", opts:["been looking","looked","look"], a:0, post:" for a coat like this for weeks."},
+  {who:"B", pre:"You should ", opts:["get","have been","make"], a:0, post:" it delivered to save time."}
+];
+
+/* ---- Final quiz ---- */
+const FINAL = [
+  {q:"A person who serves food in a restaurant is a ___.", opts:["waiter","landlord","vegetarian","pedestrian"], a:0, ex:"waiter = serves food in a restaurant."},
+  {q:"Money that is given back to you is a ___.", opts:["bargain","discount","refund","receipt"], a:2, ex:"refund = money given back."},
+  {q:"The chef ___ cooked our meal is famous.", opts:["which","who","where","what"], a:1, ex:"people → who (relative clause)."},
+  {q:"The soup ___ made with fresh herbs.", opts:["is","has","does","being"], a:0, ex:"passive → is + past participle."},
+  {q:"It's always full, so this café ___ be popular.", opts:["can't","must","mustn't","might not"], a:1, ex:"sure it's true → must be."},
+  {q:"We were busy, so we ___ the groceries delivered.", opts:["had","have been","made","did"], a:0, ex:"causative → have + object + past participle."},
+  {q:"To cut food into small pieces is to ___.", opts:["boil","bake","chop","stir"], a:2, ex:"chop = cut into small pieces."},
+  {q:"The market is ___ cheaper than the mall.", opts:["very","far","more","so"], a:1, ex:"emphasis on comparative → far/much (not very)."},
+  {q:"She ___ shopping online since March.", opts:["is","has been","have been","was"], a:1, ex:"ongoing since a point → present perfect continuous."},
+  {q:"(Of fruit) ready to eat = ___.", opts:["ripe","dairy","crowded","spacious"], a:0, ex:"ripe = ready to eat."}
+];
+
+/* =========================================================================
+   SHARED UI HELPERS
+   ========================================================================= */
+function actHead(num, title, inst, sid){
+  return `<div class="activity__head"><span class="activity__num">${num}</span><h3>${title}</h3>`+
+         `<span class="activity__score" id="${sid}">0 / 0</span></div>`+
+         `<p class="activity__inst">${inst}</p>`;
+}
+function flashNo(node){ node.classList.add('flash-no'); setTimeout(()=>node.classList.remove('flash-no'),550); }
+function tidy(s){ return s.replace(/\s+([.,!?;:])/g,'$1').replace(/\s+/g,' ').trim(); }
+
+/* =========================================================================
+   VOCABULARY CARDS
+   ========================================================================= */
+function renderVocab(){
+  const host = $('#vocabContainer'); if(!host) return;
+  let html='';
+  GROUPS.forEach((grp,gi)=>{
+    html += `<div class="vocab-group-title"><span class="gico">${grp.ico}</span>${grp.name}</div>`;
+    html += `<div class="vocab-grid">`;
+    VOCAB.filter(v=>v.g===gi).forEach(v=>{
+      html += `<article class="vcard">
+        <div class="vcard__top"><span class="vcard__ico" aria-hidden="true">${v.ico}</span>
+          <span class="vcard__word">${v.w}</span>
+          ${speakBtn(v.w)}</div>
+        <div class="vcard__row"><span class="pos">${v.pos}</span><span class="ipa">${v.ipa}</span></div>
+        <div class="phon">[${v.ph}]</div>
+        <div class="mean">${v.mean}</div>
+        <div class="ex">${v.ex} ${speakBtn(plain(v.ex),'sm')}</div>
+      </article>`;
+    });
+    html += `</div>`;
+  });
+  host.innerHTML = html;
+}
+
+/* =========================================================================
+   FLASHCARDS
+   ========================================================================= */
+let fcDeck = VOCAB.slice(), fcIndex = 0;
+function renderFlash(){
+  const v = fcDeck[fcIndex];
+  $('#fcIco').textContent = v.ico;
+  $('#fcWord').textContent = v.w;
+  $('#fcIpa').textContent = v.ipa;
+  $('#fcSpeakFront').innerHTML = speakBtn(v.w);
+  $('#fcMean').textContent = v.mean;
+  $('#fcEx').innerHTML = v.ex;
+  $('#fcCounter').textContent = (fcIndex+1)+' / '+fcDeck.length;
+  $('#flashcard').classList.remove('flipped');
+}
+function initFlash(){
+  const card = $('#flashcard');
+  const flip = ()=>card.classList.toggle('flipped');
+  card.addEventListener('click', e=>{ if(e.target.closest('[data-say]')) return; flip(); });
+  card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } });
+  $('#fcFlip').addEventListener('click', flip);
+  $('#fcNext').addEventListener('click', ()=>{ fcIndex=(fcIndex+1)%fcDeck.length; renderFlash(); });
+  $('#fcPrev').addEventListener('click', ()=>{ fcIndex=(fcIndex-1+fcDeck.length)%fcDeck.length; renderFlash(); });
+  $('#fcShuffle').addEventListener('click', ()=>{ fcDeck=shuffle(fcDeck); fcIndex=0; renderFlash(); });
+  $('#fcReset').addEventListener('click', ()=>{ fcDeck=VOCAB.slice(); fcIndex=0; renderFlash(); });
+  renderFlash();
+}
+
+/* =========================================================================
+   MULTIPLE CHOICE (instant feedback)   — used by vocab MCQ, odd-one-out, final
+   ========================================================================= */
+function renderMCQ(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  cfg.qs.forEach((q,i)=>{
+    html+=`<div class="q" data-qi="${i}"><div class="q__text"><span class="qn">${i+1}.</span><span>${q.q}</span></div><div class="options">`;
+    q.opts.forEach((o,j)=>{ html+=`<button class="opt" type="button" data-j="${j}">${esc(o)}</button>`; });
+    html+=`</div><div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="retry">↻ Retry</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  const state=new Array(cfg.qs.length).fill(null);
+  registerScore(cfg.key,cfg.qs.length);
+  function grade(){ const c=state.reduce((n,v,i)=>n+(v===cfg.qs[i].a?1:0),0); $('#'+sid).textContent=c+' / '+cfg.qs.length; setScore(cfg.key,c,cfg.qs.length);
+    if(cfg.onComplete && state.every(v=>v!==null)) cfg.onComplete(); }
+  host.querySelectorAll('.q').forEach(qel=>{
+    const qi=+qel.dataset.qi, q=cfg.qs[qi], fb=qel.querySelector('.fb');
+    qel.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state[qi]!=null) return;
+        const j=+btn.dataset.j; state[qi]=j;
+        qel.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(+b.dataset.j===q.a) b.classList.add('correct'); });
+        if(j!==q.a) btn.classList.add('wrong');
+        fb.className='fb show '+(j===q.a?'ok':'no');
+        fb.innerHTML=(j===q.a?'✅ Correct! ':'❌ Not quite. ')+(q.ex||'');
+        grade();
+      });
+    });
+  });
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{
+    host.querySelectorAll('.q').forEach(qel=>{ const qi=+qel.dataset.qi,q=cfg.qs[qi],fb=qel.querySelector('.fb');
+      qel.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(+b.dataset.j===q.a) b.classList.add('correct'); });
+      if(state[qi]==null){ fb.className='fb show info'; fb.innerHTML='ℹ️ '+(q.ex||'See the highlighted answer.'); }
+    });
+  });
+  host.querySelector('[data-act="retry"]').addEventListener('click',()=>renderMCQ(cfg));
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderMCQ(cfg));
+}
+
+/* LISTEN & CHOOSE — builds MCQ questions whose prompt plays audio */
+function renderListen(cfg){
+  const qs = cfg.items.map(it=>({
+    q:`${speakBtn(it.word)} <span style="margin-left:.3rem">Tap 🔊, then choose the word you hear.</span>`,
+    opts:it.opts, a:it.a, ex:`You heard: <b>${it.word}</b>.`
+  }));
+  renderMCQ({el:cfg.el,key:cfg.key,num:cfg.num,title:cfg.title,inst:cfg.inst,qs});
+}
+
+/* =========================================================================
+   MATCHING  (word ↔ meaning / IPA)
+   ========================================================================= */
+function renderMatch(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  const rights = shuffle(cfg.pairs.map((p,i)=>({i, r:p.r})));
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid)+`<div class="match"><div class="match__col"><h4>Word</h4>`;
+  cfg.pairs.forEach((p,i)=>{ html+=`<div class="mitem" role="button" tabindex="0" data-side="l" data-id="${i}">${speakBtn(p.l,'sm')}<span>${esc(p.l)}</span></div>`; });
+  html+=`</div><div class="match__col"><h4>${cfg.rightTitle}</h4>`;
+  rights.forEach(o=>{ html+=`<div class="mitem" role="button" tabindex="0" data-side="r" data-id="${o.i}"><span class="${cfg.rightIsIpa?'ipa':''}">${esc(o.r)}</span></div>`; });
+  html+=`</div></div><div class="fb info" id="${cfg.key}_done" style="margin-top:.6rem"></div>`+
+        `<div class="btn-row"><button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.pairs.length);
+  let sel=null, matched=0;
+  function update(){ $('#'+sid).textContent=matched+' / '+cfg.pairs.length; setScore(cfg.key,matched,cfg.pairs.length);
+    if(matched===cfg.pairs.length){ const d=$('#'+cfg.key+'_done'); d.classList.add('show'); d.innerHTML='🎉 All matched!'; } }
+  host.querySelectorAll('.mitem').forEach(item=>{
+    const handle=e=>{
+      if(e.target.closest('[data-say]')) return;
+      if(item.classList.contains('done')) return;
+      if(item.dataset.side==='l'){
+        host.querySelectorAll('[data-side="l"]').forEach(x=>x.classList.remove('sel'));
+        sel = (sel===item)?null:item; if(sel) item.classList.add('sel');
+      } else {
+        if(!sel) return;
+        if(sel.dataset.id===item.dataset.id){
+          sel.classList.add('done'); item.classList.add('done'); sel.classList.remove('sel'); sel=null; matched++; update();
+        } else { flashNo(item); flashNo(sel); }
+      }
+    };
+    item.addEventListener('click',handle);
+    item.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); handle(e); } });
+  });
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{
+    const map=cfg.pairs.map(p=>`<b>${esc(p.l)}</b> → ${esc(p.r)}`).join(' &nbsp;·&nbsp; ');
+    const d=$('#'+cfg.key+'_done'); d.classList.add('show'); d.innerHTML='ℹ️ '+map;
+    host.querySelectorAll('.mitem').forEach(b=>b.disabled=true);
+  });
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderMatch(cfg));
+}
+
+/* =========================================================================
+   FILL IN THE BLANKS  (typed)  — vocab fill & grammar fill
+   ========================================================================= */
+function renderFill(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  if(cfg.bank){ html+=`<div class="wordbank">`+cfg.bank.map(w=>`<span class="wb">${esc(w)}</span>`).join('')+`</div>`; }
+  cfg.items.forEach((it,i)=>{
+    html+=`<div class="q" data-qi="${i}"><div class="gap-line"><span class="qn">${i+1}.</span><span>${it.before}</span>`+
+          `<input class="inp" type="text" data-i="${i}" aria-label="answer ${i+1}" autocomplete="off"><span>${it.after}</span>`+
+          (it.hint?`<span class="tip-inline">${it.hint}</span>`:``)+`</div><div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="retry">↻ Retry</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.items.length);
+  function check(){
+    let c=0;
+    host.querySelectorAll('.q').forEach(qel=>{
+      const i=+qel.dataset.qi, it=cfg.items[i], inp=qel.querySelector('input'), fb=qel.querySelector('.fb');
+      const ok=it.ans.map(norm).includes(norm(inp.value));
+      inp.classList.toggle('ok',ok); inp.classList.toggle('no',!ok);
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML= ok?'✅ Correct!':'❌ Try again. The answer is “<b>'+esc(it.ans[0])+'</b>”.';
+      if(ok) c++;
+    });
+    $('#'+sid).textContent=c+' / '+cfg.items.length; setScore(cfg.key,c,cfg.items.length);
+  }
+  function show(){ host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi,it=cfg.items[i];
+    qel.querySelector('input').value=it.ans[0]; }); check(); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',show);
+  host.querySelector('[data-act="retry"]').addEventListener('click',()=>renderFill(cfg));
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderFill(cfg));
+}
+
+/* =========================================================================
+   WORD SCRAMBLE
+   ========================================================================= */
+function scrambleWord(w){ let s=w; let t=0; while(s===w && t<20){ s=shuffle(w.split('')).join(''); t++; } return s; }
+function renderScramble(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  cfg.words.forEach((it,i)=>{
+    const sc=scrambleWord(it.word).toUpperCase().split('').join(' ');
+    html+=`<div class="q" data-qi="${i}"><div class="gap-line"><span class="qn">${i+1}.</span>`+
+          `<span style="letter-spacing:3px;font-weight:800;color:var(--purple)">${sc}</span> ${speakBtn(it.word,'sm')}`+
+          `<input class="inp" type="text" data-i="${i}" aria-label="unscramble ${i+1}" autocomplete="off" placeholder="type the word">`+
+          `<span class="tip-inline">${it.hint}</span></div><div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="retry">↻ Retry</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.words.length);
+  function check(){ let c=0; host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi,it=cfg.words[i],inp=qel.querySelector('input'),fb=qel.querySelector('.fb');
+    const ok=norm(inp.value)===norm(it.word); inp.classList.toggle('ok',ok); inp.classList.toggle('no',!ok);
+    fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML= ok?'✅ Correct!':'❌ Keep trying!'; if(ok)c++; });
+    $('#'+sid).textContent=c+' / '+cfg.words.length; setScore(cfg.key,c,cfg.words.length); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{ host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi; qel.querySelector('input').value=cfg.words[i].word; }); check(); });
+  host.querySelector('[data-act="retry"]').addEventListener('click',()=>renderScramble(cfg));
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderScramble(cfg));
+}
+
+/* =========================================================================
+   CATEGORISATION / SORTER  (uses all 20 words)
+   ========================================================================= */
+function renderSorter(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  const words=shuffle(VOCAB.map((v,i)=>({i,w:v.w,g:v.g})));
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  html+=`<div class="sorter-bank" id="${cfg.key}_bank" aria-label="word bank">`+
+        words.map(o=>`<button class="chip" type="button" data-w="${o.i}" data-g="${o.g}">${esc(o.w)}</button>`).join('')+`</div>`;
+  html+=`<div class="bins">`+GROUPS.map((grp,gi)=>`<div class="bin" role="button" tabindex="0" aria-label="Place word in ${grp.name}" data-bin="${gi}"><h4>${grp.ico} ${grp.name}</h4><div class="bin__drop"></div></div>`).join('')+`</div>`;
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`+
+        `<div class="fb info" id="${cfg.key}_msg" style="margin-top:.5rem"></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,VOCAB.length);
+  const bank=$('#'+cfg.key+'_bank');
+  let sel=null;
+  function selectChip(ch){ if(ch.dataset.locked) return; if(sel===ch){ ch.classList.remove('sel'); sel=null; return; } if(sel)sel.classList.remove('sel'); sel=ch; ch.classList.add('sel'); }
+  function place(target){ if(!sel) return; target.appendChild(sel); sel.classList.remove('sel'); sel=null; host.querySelectorAll('.bin').forEach(b=>b.classList.remove('armed')); }
+  host.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>selectChip(ch)));
+  bank.addEventListener('click',e=>{ if(e.target===bank) place(bank); });
+  host.querySelectorAll('.bin').forEach(bin=>{
+    bin.addEventListener('click',e=>{ if(e.target.classList.contains('chip')) return; place(bin.querySelector('.bin__drop')); });
+    bin.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); place(bin.querySelector('.bin__drop')); } });
+  });
+  function check(){
+    let c=0;
+    host.querySelectorAll('.chip').forEach(ch=>{
+      const inBin=ch.closest('.bin'); const ok = inBin && (+inBin.dataset.bin===+ch.dataset.g);
+      ch.classList.toggle('ok',!!ok); ch.classList.toggle('no',!ok); if(ok)c++;
+    });
+    $('#'+sid).textContent=c+' / '+VOCAB.length; setScore(cfg.key,c,VOCAB.length);
+    const m=$('#'+cfg.key+'_msg'); m.classList.add('show'); m.innerHTML = c===VOCAB.length?'🎉 Perfect sorting!':('You sorted <b>'+c+'</b> of '+VOCAB.length+' correctly.');
+  }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{
+    host.querySelectorAll('.chip').forEach(ch=>{ const gi=+ch.dataset.g; host.querySelector('.bin[data-bin="'+gi+'"] .bin__drop').appendChild(ch); ch.classList.add('ok'); ch.classList.remove('no'); });
+    check();
+  });
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderSorter(cfg));
+}
+
+/* =========================================================================
+   TYPED ANSWER  (transformation & error correction)
+   ========================================================================= */
+function renderTyped(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  cfg.items.forEach((it,i)=>{
+    html+=`<div class="q" data-qi="${i}"><div class="q__text"><span class="qn">${i+1}.</span><span>${it.label}</span></div>`+
+          `<input class="inp" type="text" style="width:100%" data-i="${i}" aria-label="answer ${i+1}" autocomplete="off" placeholder="${cfg.placeholder||'Write the full sentence…'}">`+
+          `<div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="retry">↻ Retry</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.items.length);
+  function check(){ let c=0; host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi,it=cfg.items[i],inp=qel.querySelector('input'),fb=qel.querySelector('.fb');
+    const ok=it.ans.map(norm).includes(norm(inp.value)); inp.classList.toggle('ok',ok); inp.classList.toggle('no',!ok);
+    fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML= ok?'✅ Correct!':'❌ Suggested answer: “<b>'+esc(it.model)+'</b>”.'; if(ok)c++; });
+    $('#'+sid).textContent=c+' / '+cfg.items.length; setScore(cfg.key,c,cfg.items.length); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{ host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi; qel.querySelector('input').value=cfg.items[i].model; }); check(); });
+  host.querySelector('[data-act="retry"]').addEventListener('click',()=>renderTyped(cfg));
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderTyped(cfg));
+}
+
+/* =========================================================================
+   SENTENCE BUILDER / ORDERING  (tap to build)
+   ========================================================================= */
+function renderOrder(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  cfg.sentences.forEach((tokens,si)=>{
+    const shuffled=shuffle(tokens.map((t,k)=>({t,k})));
+    html+=`<div class="q" data-si="${si}"${cfg.vertical?' data-v="1"':''}>`+
+          (cfg.sentences.length>1?`<div class="q__text"><span class="qn">${si+1}.</span><span>Build the sentence:</span></div>`:``)+
+          `<div class="order-answer" data-ans></div>`+
+          `<div class="order-bank" data-bank>`+
+          shuffled.map(o=>`<button class="token${cfg.vertical?' vtoken':''}" type="button" data-k="${o.k}">${esc(o.t)}</button>`).join('')+
+          `</div><div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="retry">↻ Retry</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.sentences.length);
+  host.querySelectorAll('.q').forEach(qel=>{
+    const ans=qel.querySelector('[data-ans]'), bank=qel.querySelector('[data-bank]');
+    qel.addEventListener('click',e=>{
+      const tok=e.target.closest('.token'); if(!tok) return;
+      if(tok.parentElement===bank){ tok.classList.add('placed'); ans.appendChild(tok); }
+      else { tok.classList.remove('placed'); bank.appendChild(tok); }
+    });
+  });
+  function correctText(si){ return tidy(cfg.sentences[si].join(' ')); }
+  function userText(qel){ return tidy(Array.from(qel.querySelector('[data-ans]').querySelectorAll('.token')).map(t=>t.textContent).join(' ')); }
+  function check(){ let c=0; host.querySelectorAll('.q').forEach(qel=>{ const si=+qel.dataset.si, fb=qel.querySelector('.fb');
+      const ok=norm(userText(qel))===norm(correctText(si)); fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML= ok?'✅ Correct!':'❌ Not yet. Answer: “<b>'+esc(correctText(si))+'</b>”.'; if(ok)c++; });
+    $('#'+sid).textContent=c+' / '+cfg.sentences.length; setScore(cfg.key,c,cfg.sentences.length); }
+  function show(){ host.querySelectorAll('.q').forEach(qel=>{ const si=+qel.dataset.si, ans=qel.querySelector('[data-ans]'), bank=qel.querySelector('[data-bank]');
+      ans.innerHTML=''; bank.innerHTML='';
+      cfg.sentences[si].forEach((t,k)=>{ const b=document.createElement('button'); b.className='token placed'+(cfg.vertical?' vtoken':''); b.type='button'; b.dataset.k=k; b.textContent=t; ans.appendChild(b); });
+    }); check(); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',show);
+  host.querySelector('[data-act="retry"]').addEventListener('click',()=>renderOrder(cfg));
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderOrder(cfg));
+}
+
+/* =========================================================================
+   DIALOGUE WITH SELECT GAPS  (grammar)
+   ========================================================================= */
+function renderSelectDialogue(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  cfg.lines.forEach((ln,i)=>{
+    const sel=`<select class="inp" data-i="${i}" aria-label="gap ${i+1}"><option value="-1">— choose —</option>`+
+      ln.opts.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')+`</select>`;
+    html+=`<div class="q" data-qi="${i}"><div class="qprompt"><span class="b">${ln.who}:</span><span>${ln.pre}${sel}${ln.post}</span></div><div class="fb" aria-live="polite"></div></div>`;
+  });
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.lines.length);
+  function check(){ let c=0; host.querySelectorAll('.q').forEach(qel=>{ const i=+qel.dataset.qi,ln=cfg.lines[i],s=qel.querySelector('select'),fb=qel.querySelector('.fb');
+      const ok=+s.value===ln.a; s.classList.toggle('ok',ok); s.classList.toggle('no',!ok);
+      fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML= ok?'✅ Correct!':'❌ The answer is “<b>'+esc(ln.opts[ln.a])+'</b>”.'; if(ok)c++; });
+    $('#'+sid).textContent=c+' / '+cfg.lines.length; setScore(cfg.key,c,cfg.lines.length); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{ host.querySelectorAll('select').forEach((s,i)=>s.value=cfg.lines[i].a); check(); });
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderSelectDialogue(cfg));
+}
+
+/* =========================================================================
+   PARAGRAPH COMPLETION  (writing)
+   ========================================================================= */
+function renderParagraphGap(cfg){
+  const host=$('#'+cfg.el); if(!host) return;
+  const sid=cfg.key+'_s';
+  const gap=i=>`<input class="inp" style="min-width:120px" type="text" data-i="${i}" aria-label="gap ${i+1}" autocomplete="off">`;
+  let html=actHead(cfg.num,cfg.title,cfg.inst,sid);
+  html+=`<div class="wordbank">`+cfg.bank.map(w=>`<span class="wb">${esc(w)}</span>`).join('')+`</div>`;
+  html+=`<p style="line-height:2.4;font-size:.98rem">Yesterday I ${gap(0)} all my groceries at the market. `+
+        `The fruit looked lovely — the strawberries were red and ${gap(1)}. `+
+        `I also got ${gap(2)} cheese and a few eggs. `+
+        `The tomatoes ${gap(3)} really cheap, so it was a real ${gap(4)}. `+
+        `Everything was so ${gap(5)} that I cooked a big dinner.</p>`;
+  html+=`<div class="btn-row"><button class="btn btn--sm btn--primary" type="button" data-act="check">✓ Check answers</button>`+
+        `<button class="btn btn--sm" type="button" data-act="show">👁️ Show answers</button>`+
+        `<button class="btn btn--sm btn--ghost" type="button" data-act="reset">↺ Reset activity</button></div>`+
+        `<div class="fb" id="${cfg.key}_fb" aria-live="polite"></div>`;
+  host.innerHTML=html;
+  registerScore(cfg.key,cfg.answers.length);
+  function check(){ let c=0; host.querySelectorAll('input').forEach((inp,i)=>{ const ok=cfg.answers[i].map(norm).includes(norm(inp.value)); inp.classList.toggle('ok',ok); inp.classList.toggle('no',!ok); if(ok)c++; });
+    $('#'+sid).textContent=c+' / '+cfg.answers.length; setScore(cfg.key,c,cfg.answers.length);
+    const fb=$('#'+cfg.key+'_fb'); fb.className='fb show '+(c===cfg.answers.length?'ok':'info'); fb.innerHTML=c===cfg.answers.length?'✅ Excellent — the whole paragraph is correct!':('You have <b>'+c+'</b> of '+cfg.answers.length+' correct.'); }
+  host.querySelector('[data-act="check"]').addEventListener('click',check);
+  host.querySelector('[data-act="show"]').addEventListener('click',()=>{ host.querySelectorAll('input').forEach((inp,i)=>inp.value=cfg.answers[i][0]); check(); });
+  host.querySelector('[data-act="reset"]').addEventListener('click',()=>renderParagraphGap(cfg));
+}
+
+/* =========================================================================
+   USEFUL-LANGUAGE BOXES · GUIDED DIALOGUE · REVIEW VOCAB
+   ========================================================================= */
+function renderUseful(elId, items){
+  const host=$('#'+elId); if(!host) return;
+  host.innerHTML=items.map(it=>`<div class="useful-item">${speakBtn(it.t,'sm')}<span><b>${it.t}</b>${it.ipa?` <span class="ipa">${it.ipa}</span>`:''}</span></div>`).join('');
+}
+function renderGuided(){
+  const host=$('#guidedDialogue'); if(!host) return;
+  host.innerHTML=GUIDED.map(l=>`<div class="qprompt"><span class="b">${l.who}:</span><span>${l.text}</span>${speakBtn(l.text,'sm')}</div>`).join('');
+}
+function renderReviewVocab(){
+  const host=$('#reviewVocab'); if(!host) return;
+  host.innerHTML=VOCAB.map(v=>`<div class="rv"><span aria-hidden="true">${v.ico}</span>${speakBtn(v.w,'sm')}<span class="w">${v.w}</span>`+
+    `<button class="toggle" type="button" data-rv>meaning</button><span class="mn">${v.mean} <span class="ipa">${v.ipa}</span></span></div>`).join('');
+  host.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{ const rv=b.closest('.rv'); rv.classList.toggle('open'); b.textContent=rv.classList.contains('open')?'hide':'meaning'; }));
+}
+
+/* =========================================================================
+   FINAL STATS + RESULT BANNER
+   ========================================================================= */
+function updateFinalStats(c,t){
+  const pct=t?Math.round(c/t*100):0;
+  if($('#statPts')) $('#statPts').textContent=c;
+  if($('#statPoss')) $('#statPoss').textContent=t;
+  if($('#statPct')) $('#statPct').textContent=pct+'%';
+}
+function showResultBanner(){
+  let c=0,t=0; for(const k in SCORE){ c+=SCORE[k].correct; t+=SCORE[k].total; }
+  const pct=t?Math.round(c/t*100):0;
+  const b=$('#resultBanner'); if(!b) return;
+  b.classList.remove('good','mid','low');
+  let cls,msg;
+  if(pct>=80){cls='good';msg='Outstanding work — you have mastered Module 3! 🎉';}
+  else if(pct>=50){cls='mid';msg='Good effort! Review the tricky parts and try again. 💪';}
+  else {cls='low';msg='Keep practising — revisit the vocabulary and grammar above. 🌱';}
+  b.classList.add('show',cls);
+  $('#resultPct').textContent=pct+'%';
+  $('#resultMsg').textContent=msg;
+  b.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* =========================================================================
+   GLOBAL UI WIRING (tabs, model toggles, counters, scroll-top)
+   ========================================================================= */
+function initUI(){
+  /* Grammar tabs */
+  $$('.gtab').forEach(tab=>tab.addEventListener('click',()=>{
+    $$('.gtab').forEach(t=>t.classList.remove('active'));
+    $$('.gpanel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    const p=$('#'+tab.dataset.gpanel); if(p) p.classList.add('active');
+  }));
+  /* Model-answer toggles (writing) */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-model]'); if(!b) return;
+    const m=$('#'+b.getAttribute('data-model')); if(!m) return;
+    const open=m.classList.toggle('show');
+    b.innerHTML=(open?'🙈 Hide':'👁️ Show')+b.innerHTML.replace(/^(🙈 Hide|👁️ Show)/,'');
+  });
+  /* Word counters */
+  [['w5text','w5count'],['w6text','w6count']].forEach(([t,c])=>{
+    const ta=$('#'+t), out=$('#'+c); if(ta&&out){ ta.addEventListener('input',()=>{ const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; out.textContent=n+' words'; }); }
+  });
+  /* Back to top */
+  const st=$('#scrollTop'); if(st) st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+/* =========================================================================
+   INITIALISE EVERYTHING
+   ========================================================================= */
+function init(){
+  renderVocab();
+  initFlash();
+
+  /* Vocabulary practice */
+  renderMCQ({el:'actMCQ', key:'v_mcq', num:1, title:'Multiple choice', inst:'Choose the best option. You get instant feedback — the correct answer lights up green.', qs:V_MCQ});
+  renderMatch({el:'actMatchMean', key:'v_mmean', num:2, title:'Match words &amp; meanings', inst:'Click a word on the left, then its meaning on the right.', pairs:V_MATCH_MEAN, rightTitle:'Meaning', rightIsIpa:false});
+  renderMatch({el:'actMatchIpa', key:'v_mipa', num:3, title:'Match words &amp; pronunciation', inst:'Match each word to its IPA transcription. Tap 🔊 on a word if you need help.', pairs:V_MATCH_IPA, rightTitle:'IPA', rightIsIpa:true});
+  renderListen({el:'actListen', key:'v_listen', num:4, title:'Listen &amp; choose', inst:'Tap the 🔊 button, listen carefully, then choose the word you hear.', items:V_LISTEN});
+  renderFill({el:'actFill', key:'v_fill', num:5, title:'Fill in the blanks', inst:'Complete each sentence with a word from the bank. Type your answer, then press Check.', items:V_FILL, bank:V_FILL_BANK});
+  renderScramble({el:'actScramble', key:'v_scram', num:6, title:'Word scramble', inst:'Unscramble the letters to spell the hidden vocabulary word.', words:V_SCRAMBLE});
+  renderMCQ({el:'actOdd', key:'v_odd', num:7, title:"Odd one out", inst:'Click the word that does NOT belong with the others.', qs:V_ODD.map(o=>({q:'Which word does not belong?', opts:o.opts, a:o.a, ex:o.ex}))});
+  renderSorter({el:'actSort', key:'v_sort', num:8, title:'Categorise the words', inst:'Tap a word, then tap the theme it belongs to. Sort all 20 words, then press Check.'});
+
+  /* Grammar practice */
+  renderMCQ({el:'gActMCQ', key:'g_mcq', num:1, title:'Choose the correct form', inst:'Pick the option that completes each sentence correctly.', qs:G_MCQ});
+  renderFill({el:'gActFill', key:'g_fill', num:2, title:'Fill the gap', inst:'Write the missing word(s) using the grammar tip, then press Check.', items:G_FILL});
+  renderTyped({el:'gActTransform', key:'g_trans', num:3, title:'Sentence transformation', inst:'Rewrite each sentence as instructed. Keep the meaning the same.', items:G_TRANSFORM});
+  renderTyped({el:'gActError', key:'g_err', num:4, title:'Error correction', inst:'Each sentence has one grammar mistake. Type the corrected sentence.', items:G_ERROR, placeholder:'Type the correct sentence…'});
+  renderOrder({el:'gActOrder', key:'g_order', num:5, title:'Build the sentence', inst:'Tap the words in the correct order. Tap a placed word to send it back.', sentences:G_ORDER});
+  renderSelectDialogue({el:'gActDialogue', key:'g_dlg', num:6, title:'Complete the conversation', inst:'Two friends chat while shopping. Choose the correct option for each gap.', lines:G_DIALOGUE});
+
+  /* Speaking */
+  renderUseful('speakUseful', SPEAK_USEFUL);
+  renderGuided();
+
+  /* Writing */
+  renderUseful('writeUseful', WRITE_USEFUL);
+  renderOrder({el:'wActReorder', key:'w_reorder', num:'③', title:'Rearrange into a paragraph', inst:'Tap the sentences in a logical order to form a short personal profile.', sentences:[W_REORDER], vertical:true});
+  renderParagraphGap({el:'wActParagraph', key:'w_para', num:'④', title:'Paragraph completion', inst:'Complete the paragraph with the words in the bank.', bank:W_PARA_BANK, answers:W_PARA_ANS});
+
+  /* Review */
+  renderReviewVocab();
+  renderMCQ({el:'finalQuiz', key:'final', num:'★', title:'Final review quiz', inst:'Ten mixed questions. Answer them all to reveal your overall lesson score.', qs:FINAL, onComplete:showResultBanner});
+
+  initUI();
+  renderGlobal();
+}
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+
+/* =========================================================================
+   NAV: active link on scroll + scroll progress bar + reveal on scroll
+   ========================================================================= */
+(function(){
+  const bar = $('#scrollBar');
+  const links = $$('.navlinks a');
+  const map = {};
+  links.forEach(a=>{ const id=a.getAttribute('href').slice(1); const s=document.getElementById(id); if(s) map[id]=a; });
+  function onScroll(){
+    const h = document.documentElement;
+    const sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
+    if(bar) bar.style.width = (max>0 ? (sc/max*100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Active nav link on scroll (visibility no longer depends on this) */
+  const sections = $$('.section');
+  if('IntersectionObserver' in window){
+    try{
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            const id = en.target.id;
+            if(map[id]){ links.forEach(l=>l.classList.remove('active')); map[id].classList.add('active'); }
+          }
+        });
+      }, {threshold:.12, rootMargin:'-25% 0px -55% 0px'});
+      sections.forEach(s=>io.observe(s));
+    }catch(e){ sections.forEach(s=>s.classList.add('in')); }
+  } else {
+    sections.forEach(s=>s.classList.add('in'));
+  }
+})();
+</script>
+
+</body>
+</html>
